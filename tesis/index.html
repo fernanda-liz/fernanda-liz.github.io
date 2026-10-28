@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inteligencia material del lapislázuli chileno | Avance de tesis</title>
+<meta name="description" content="Decisiones, avance y estudios de la tesis Inteligencia material del lapislázuli chileno (Magíster en Ciencias del Diseño, UAI), con corte al 28 de octubre de 2026.">
+<meta name="theme-color" content="#f4f0e6">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inteligencia material del lapislázuli chileno | Avance de tesis">
+<meta property="og:description" content="Qué cambió desde LAZULform, dónde está el prototipado en resina, qué estudios sostienen las decisiones y qué se necesita para seguir.">
+<meta property="og:image" content="https://fernanda-liz.github.io/assets/img/prototipo-15wt.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f4f0e6'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%2317244a'%3EL%3C/text%3E%3Crect x='14' y='50' width='36' height='3' fill='%23d9b25a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function(){document.documentElement.classList.add('all-in');},3000);
+</script>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<style>
+  :root {
+    --bg: #f4f0e6;
+    --bg-alt: #ebe5d6;
+    --panel: #fbf8f1;
+    --ink: #17244a;
+    --ink-2: #44507a;
+    --ink-3: #5d6584;
+    --azul: #35498f;
+    --gold: #9a7b2f;
+    --gold-deep: #7d6422;
+    --gold-bright: #d9b25a;
+    --gold-soft: rgba(217, 178, 90, 0.22);
+    --line: #d6cfbd;
+    --line-strong: #b9b09a;
+    --propio: #3f7050;
+    --lit: #9a5a3a;
+    --no: #a03f36;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --wrap: 70rem;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(23, 36, 74, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 36, 74, 0.055) 1px, transparent 1px);
+    background-size: 5.5rem 5.5rem;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--azul); text-underline-offset: 0.18em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: var(--gold-bright); color: var(--ink); }
+  mark {
+    background: linear-gradient(transparent 56%, rgba(217, 178, 90, 0.55) 56%);
+    color: inherit;
+    padding: 0 0.12em;
+  }
+  .skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 100;
+    background: var(--ink); color: var(--bg); padding: 0.6rem 1rem; border-radius: 4px;
+  }
+  .skip:focus { top: 0.75rem; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
+
+  /* Navegación */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(244, 240, 230, 0.92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; gap: 1.5rem; height: 3.5rem; }
+  .brand {
+    font-family: var(--serif); font-weight: 600; font-size: 1rem; color: var(--ink);
+    text-decoration: none; white-space: nowrap;
+  }
+  .nav ul {
+    display: flex; gap: 0.25rem; margin: 0 0 0 auto; padding: 0; list-style: none;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav li a {
+    display: block; padding: 0.4rem 0.75rem; border-radius: 999px; white-space: nowrap;
+    font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent;
+  }
+  .nav li a:hover { color: var(--ink); background: var(--gold-soft); }
+  .nav li a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--gold-bright); }
+
+  /* Portada */
+  .hero { padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4rem); }
+  .kicker {
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-deep); margin: 0 0 1.25rem;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; line-height: 1.04;
+    font-size: clamp(2.5rem, 7vw, 5.25rem); margin: 0 0 1.5rem; color: var(--ink); max-width: 16ch;
+  }
+  h1 em { font-style: italic; font-weight: 600; color: var(--gold); }
+  .lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--ink-2); max-width: 46rem; margin: 0 0 1.5rem; }
+  .purpose {
+    font-family: var(--serif); font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.4;
+    color: var(--ink); max-width: 40rem; margin: 0 0 2rem;
+    border-left: 4px solid var(--gold-bright); padding-left: 1.1rem;
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0 0 2.25rem; font-size: 0.92rem; color: var(--ink-2); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0 0 2.25rem; padding: 0; list-style: none;
+    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-strong);
+  }
+  .kpis li { padding: 1.1rem 1rem 1.1rem 0; }
+  .kpis li + li { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+  .kpis .n { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1; color: var(--gold); }
+  .kpis .l { display: block; margin-top: 0.4rem; font-size: 0.86rem; line-height: 1.4; color: var(--ink-2); }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block; padding: 0.7rem 1.25rem; border-radius: 4px; text-decoration: none;
+    font-weight: 600; font-size: 0.95rem; border: 2px solid var(--ink);
+    transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .btn--solid { background: var(--ink); color: var(--bg); }
+  .btn--solid:hover { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .btn--line { background: transparent; color: var(--ink); }
+  .btn--line:hover { background: var(--gold-soft); color: var(--ink); }
+
+  /* Secciones */
+  section { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--line-strong); }
+  .sec-head { margin-bottom: 2.25rem; max-width: 48rem; }
+  .num { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--gold-deep); display: block; margin-bottom: 0.5rem; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 0.9rem; }
+  h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0; }
+  h4 { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; line-height: 1.3; margin: 0 0 0.35rem; }
+  .sec-head p { margin: 0; color: var(--ink-2); font-size: 1.08rem; }
+  p { margin: 0 0 1rem; }
+
+  /* Etiquetas */
+  .chip {
+    display: inline-block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.2rem 0.6rem; border-radius: 999px; border: 1.5px solid currentColor; line-height: 1.5; white-space: nowrap;
+  }
+  .chip--rumbo { color: var(--azul); }
+  .chip--alcance { color: var(--gold-deep); }
+  .chip--correccion { color: var(--ink); background: var(--gold-soft); border-color: var(--gold-bright); }
+  .chip--lit { color: var(--lit); }
+  .chip--propio { color: var(--propio); }
+  .chip--no { color: var(--no); }
+  .chip--hecho { color: var(--propio); }
+  .chip--parcial { color: var(--gold-deep); }
+  .chip--abierto { color: var(--no); }
+  .chip--confirmar { color: var(--ink-3); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; align-items: center; margin: 0 0 2rem; font-size: 0.9rem; color: var(--ink-2); }
+  .legend span.i { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+  /* Filtro */
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2rem; }
+  .filters button {
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.5rem 1rem; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .filters button:hover { background: var(--gold-soft); }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+  /* Línea de decisiones */
+  .timeline { position: relative; margin: 0; padding: 0; list-style: none; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7.35rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: var(--line-strong);
+  }
+  .dec { display: grid; grid-template-columns: 7rem 1fr; gap: 0 2.25rem; margin-bottom: 1.75rem; position: relative; }
+  .dec.is-off { display: none; }
+  .dec-date { text-align: right; padding-top: 0.55rem; }
+  .dec-date .d { display: block; font-family: var(--mono); font-size: 0.82rem; font-weight: 500; color: var(--ink); line-height: 1.3; }
+  .dec-date .y { display: block; font-family: var(--mono); font-size: 0.74rem; color: var(--ink-3); }
+  .dec-card {
+    position: relative; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gold-bright);
+    border-radius: 0 6px 6px 0; padding: 1.4rem 1.5rem 1.25rem; box-shadow: 0 1px 0 rgba(23, 36, 74, 0.04);
+  }
+  .dec-card::before {
+    content: ""; position: absolute; left: -2.55rem; top: 0.95rem; width: 0.9rem; height: 0.9rem; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--gold-bright);
+  }
+  .dec--origen .dec-card { border-left-color: var(--ink); background: var(--bg-alt); }
+  .dec--origen .dec-card::before { border-color: var(--ink); background: var(--ink); }
+  .dec-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-bottom: 1rem; }
+  .cmp { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem 1rem; align-items: stretch; margin-bottom: 1rem; }
+  .cmp > div:not(.arrow) { padding: 0.9rem 1rem; border-radius: 4px; }
+  .antes { background: var(--bg-alt); }
+  .ahora { background: #fff; border: 1.5px solid var(--gold-bright); }
+  .cmp .lbl { display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.35rem; }
+  .antes .lbl { color: var(--ink-3); }
+  .ahora .lbl { color: var(--gold-deep); }
+  .cmp p { margin: 0; font-size: 0.97rem; line-height: 1.55; }
+  .arrow { align-self: center; font-family: var(--serif); font-size: 1.6rem; color: var(--azul); line-height: 1; }
+  .porque { margin: 0; font-size: 0.97rem; color: var(--ink-2); }
+  .porque b { color: var(--ink); }
+  .dec-card > p { font-size: 0.97rem; }
+  .dec-card > p:last-child { margin-bottom: 0; }
+
+  /* Etapas */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+  .steps li {
+    background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--line-strong);
+    border-radius: 0 0 6px 6px; padding: 1.1rem 1.15rem;
+  }
+  .steps li.hecho { border-top-color: var(--propio); }
+  .steps .st { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); display: block; margin-bottom: 0.35rem; }
+  .steps li p { margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+  .note-fdm { font-size: 0.97rem; color: var(--ink-2); padding: 0.9rem 1.1rem; background: var(--bg-alt); border-radius: 4px; margin: 0 0 2.5rem; }
+
+  /* Fotografías */
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 0 0 0.5rem; padding: 0; }
+  .strip figure { margin: 0; }
+  .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; border: 1px solid var(--line-strong); }
+  .strip figcaption { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--ink-2); margin-top: 0.45rem; }
+  .strip figcaption b { color: var(--ink); font-weight: 500; }
+  .caption { font-size: 0.86rem; color: var(--ink-3); margin: 0 0 2.5rem; }
+
+  /* Tablas */
+  .tbl { overflow-x: auto; margin: 0 0 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 38rem; }
+  caption { text-align: left; padding: 0.9rem 1.1rem 0.4rem; font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+  th, td { padding: 0.7rem 1.1rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  thead th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-deep); border-top: 0; border-bottom: 2px solid var(--ink); }
+  tbody th { font-weight: 600; color: var(--ink); }
+  .meter { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 0.55rem; }
+  .meter i { width: 0.9rem; height: 0.55rem; background: var(--line); border-radius: 1px; display: block; }
+  .meter i.on { background: var(--gold); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.75rem 0; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.2rem 1.35rem; }
+  .box h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; }
+  .box p, .box li { font-size: 0.97rem; color: var(--ink-2); }
+  .box p:last-child { margin-bottom: 0; }
+  .box ul { margin: 0; padding-left: 1.15rem; }
+  .box--si { border-top: 4px solid var(--propio); }
+  .box--no { border-top: 4px solid var(--no); }
+  .hallazgo { background: var(--ink); color: var(--bg); border-radius: 6px; padding: clamp(1.4rem, 3vw, 2.2rem); margin: 1.75rem 0 0; }
+  .hallazgo h3 { color: #fff; margin-bottom: 0.75rem; }
+  .hallazgo p, .hallazgo li { color: #e7e3d6; font-size: 0.99rem; }
+  .hallazgo mark { background: linear-gradient(transparent 56%, rgba(217, 178, 90, 0.5) 56%); color: #fff; }
+  .hallazgo ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+  .hallazgo li { margin-bottom: 0.3rem; }
+  .hallazgo .next { border-top: 1px solid rgba(244, 240, 230, 0.25); padding-top: 0.9rem; margin: 0; }
+  .hallazgo .next b { color: var(--gold-bright); }
+
+  /* Estudios */
+  .grupo { margin: 0 0 2.25rem; }
+  .grupo > h3 { font-size: 1.15rem; margin-bottom: 0.9rem; padding-bottom: 0.45rem; border-bottom: 2px solid var(--gold-bright); display: inline-block; }
+  .estudios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .estudios > .estudio:only-child { grid-column: 1 / -1; }
+  .estudio { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--lit); border-radius: 0 6px 6px 0; padding: 1.1rem 1.25rem; }
+  .estudio .chip { margin-bottom: 0.6rem; }
+  .estudio p { font-size: 0.96rem; color: var(--ink-2); margin: 0 0 0.6rem; }
+  .estudio .imp { margin: 0; color: var(--ink); font-size: 0.96rem; }
+  .estudio .imp b { color: var(--gold-deep); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .estudio--pend { border-left-color: var(--line-strong); background: var(--bg); border-style: dashed; border-left-style: solid; }
+
+  /* Ruta */
+  .ruta { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin: 1.5rem 0 0.75rem; padding: 0; list-style: none; }
+  .ruta > li { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--gold-bright); border-radius: 0 0 6px 6px; padding: 1rem 1.05rem; }
+  .ruta .mes { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-deep); display: block; margin-bottom: 0.5rem; font-weight: 500; }
+  .ruta ul { margin: 0; padding-left: 1.05rem; font-size: 0.9rem; color: var(--ink-2); line-height: 1.5; }
+  .ruta ul li { margin-bottom: 0.3rem; }
+  .menores { font-size: 0.96rem; color: var(--ink-2); margin: 1rem 0 0; }
+
+  /* Solicitudes */
+  .asks { margin: 0; padding: 0; list-style: none; counter-reset: a; display: grid; gap: 1rem; }
+  .asks > li {
+    counter-increment: a; display: grid; grid-template-columns: 3.6rem 1fr; gap: 1rem; align-items: start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem 1.4rem;
+  }
+  .asks > li::before { content: counter(a); font-family: var(--serif); font-weight: 700; font-size: 2.9rem; line-height: 0.95; color: var(--gold); }
+  .asks h3 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+  .asks p { margin: 0; font-size: 0.99rem; color: var(--ink-2); }
+  .asks > li.destacada { border: 2px solid var(--gold-bright); background: #fff; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+  .pills li { font-family: var(--mono); font-size: 0.78rem; background: var(--bg-alt); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.25rem 0.8rem; color: var(--ink); }
+  .conjunto { margin: 1.5rem 0 0; padding: 1rem 1.25rem; border-left: 4px solid var(--azul); background: var(--panel); font-size: 0.97rem; color: var(--ink-2); }
+  .conjunto b { color: var(--ink); }
+
+  /* Recursos */
+  .recursos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .recurso {
+    display: block; text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+    border-top: 4px solid var(--ink); border-radius: 0 0 6px 6px; padding: 1.2rem 1.35rem;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-top-color 0.25s var(--ease);
+  }
+  .recurso:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(23, 36, 74, 0.1); border-top-color: var(--gold-bright); color: var(--ink); }
+  .recurso h3 { font-size: 1.12rem; margin-bottom: 0.4rem; }
+  .recurso p { font-size: 0.94rem; color: var(--ink-2); margin: 0 0 0.75rem; }
+  .recurso .m { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--gold-deep); }
+
+  /* Pie */
+  details { margin: 2rem 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.9rem 1.25rem; }
+  summary { cursor: pointer; font-weight: 600; font-family: var(--serif); font-size: 1.05rem; }
+  details p { margin: 0.75rem 0 0; font-size: 0.96rem; color: var(--ink-2); }
+  .refs { margin-top: 2.5rem; }
+  .refs h2 { font-size: 1.6rem; }
+  .refs p { font-size: 0.9rem; line-height: 1.55; color: var(--ink-2); padding-left: 2rem; text-indent: -2rem; margin: 0 0 0.7rem; overflow-wrap: anywhere; }
+  footer { background: var(--ink); color: #d9dcea; padding: 2.5rem 0; }
+  footer p { margin: 0 0 0.6rem; font-size: 0.92rem; }
+  footer a { color: var(--gold-bright); }
+  footer .ia { font-size: 0.86rem; color: #b8bdd4; max-width: 46rem; }
+
+  /* Aparición */
+  .js .rv { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+  .js .rv.in, .all-in .rv { opacity: 1; transform: none; }
+
+  @media (max-width: 75rem) {
+    .ruta { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 62rem) {
+    .ruta { grid-template-columns: repeat(2, 1fr); }
+    .estudios, .recursos, .two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 48rem) {
+    .nav-in { gap: 0.75rem; }
+    .brand { display: none; }
+    .nav ul { margin-left: 0; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .kpis li:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .kpis li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .timeline::before { left: 0.45rem; }
+    .dec { grid-template-columns: 1fr; padding-left: 2rem; }
+    .dec-date { text-align: left; display: flex; gap: 0.5rem; align-items: baseline; padding: 0 0 0.4rem; }
+    .dec-card::before { left: -2.05rem; }
+    .cmp { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); justify-self: center; }
+    .steps { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .ruta { grid-template-columns: 1fr; }
+    .asks > li { grid-template-columns: 2.6rem 1fr; padding: 1.1rem; }
+    .asks > li::before { font-size: 2.2rem; }
+  }
+  @media (max-width: 48rem) {
+    .tbl--stack table { min-width: 0; }
+    .tbl--stack thead { position: absolute; left: -9999px; }
+    .tbl--stack tbody tr { display: block; border-top: 1px solid var(--line); padding: 0.6rem 0; }
+    .tbl--stack tbody th, .tbl--stack td { display: block; border: 0; padding: 0.3rem 1.1rem; }
+    .tbl--stack td::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 0.15rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before { transition: none !important; animation: none !important; }
+    .js .rv { opacity: 1; transform: none; }
+  }
+  @media print {
+    .nav, .filters, .cta, .skip { display: none; }
+    body { font-size: 10.5pt; background: #fff; }
+    body::before { display: none; }
+    .js .rv { opacity: 1 !important; transform: none !important; }
+    section { padding: 1.5rem 0; }
+    .dec, .estudio, .box, .asks > li, .recurso { break-inside: avoid; }
+    .hallazgo { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+    .hallazgo h3, .hallazgo p, .hallazgo li, .hallazgo mark { color: var(--ink); }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Secciones de la página">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio">Inteligencia material del lapislázuli</a>
+    <ul>
+      <li><a href="#decisiones">Decisiones</a></li>
+      <li><a href="#avance">Avance</a></li>
+      <li><a href="#estudios">Estudios</a></li>
+      <li><a href="#ruta">Lo que sigue</a></li>
+      <li><a href="#solicitudes">Qué se necesita</a></li>
+      <li><a href="#recursos">Recursos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="contenido">
+
+  <header class="hero" id="inicio">
+    <div class="wrap">
+      <p class="kicker">Magíster en Ciencias del Diseño · UAI · Avance de tesis</p>
+      <h1>Inteligencia material del <em>lapislázuli chileno</em></h1>
+      <p class="lead">
+        Tesis proyectual híbrida que explora si el remanente de lapislázuli puede incorporarse a materiales
+        imprimibles, resina fotocurable (SLA) y filamento de PLA (FDM). Es parte de un problema mayor: la continuidad
+        de un oficio patrimonial que depende de un recurso cada vez más difícil de conseguir. El lapislázuli es
+        Piedra Nacional desde 1984 y proviene de una única mina legal, sin operar desde 2023 (Quivira, 2026).
+      </p>
+      <p class="purpose"><mark>Preservar el valor cultural, social y económico del lapislázuli para las futuras generaciones.</mark></p>
+      <p class="meta">
+        <span><b>Autoras:</b> Fernanda Cabezas y Valeska López S.</span>
+        <span><b>Actualización:</b> 28 de octubre de 2026</span>
+        <span><b>Datos experimentales hasta:</b> 3 de octubre de 2026</span>
+      </p>
+      <ul class="kpis" aria-label="Cifras del proyecto">
+        <li><span class="n">2</span><span class="l">rutas de fabricación: resina SLA y filamento FDM</span></li>
+        <li><span class="n">16</span><span class="l">piezas de validación: 15 con polvo y 1 control</span></li>
+        <li><span class="n">3</span><span class="l">cargas nominales ensayadas: 7, 15 y 25 % en peso</span></li>
+        <li><span class="n">304</span><span class="l">probetas en el plan ejecutable de ensayos</span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn--solid" href="#decisiones">Ver qué cambió desde LAZULform</a>
+        <a class="btn btn--line" href="#solicitudes">Ir a lo que se necesita</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. DECISIONES -->
+  <section id="decisiones" aria-labelledby="t-dec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="num">01 · DECISIONES</span>
+        <h2 id="t-dec">Qué cambió desde LAZULform</h2>
+        <p>
+          El punto de partida fue LAZULform, la Evaluación 3 de Inteligencia Material (junio de 2026). Desde
+          entonces cambiaron el título, el alcance, las dos rutas de fabricación y el reparto entre las ramas de la
+          tesis. Cada cambio se muestra con su antes, su ahora y la razón.
+        </p>
+      </div>
+
+      <div class="legend rv" aria-label="Cómo leer las etiquetas">
+        <span class="i"><span class="chip chip--rumbo">Rumbo</span> cambia la dirección del proyecto</span>
+        <span class="i"><span class="chip chip--alcance">Alcance</span> cambia cuánto se hace</span>
+        <span class="i"><span class="chip chip--correccion">Corrección</span> se enmienda un error o un cálculo</span>
+      </div>
+
+      <div class="filters rv" role="group" aria-label="Filtrar decisiones por tipo">
+        <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-f="rumbo" aria-pressed="false">Rumbo</button>
+        <button type="button" data-f="alcance" aria-pressed="false">Alcance</button>
+        <button type="button" data-f="correccion" aria-pressed="false">Corrección</button>
+      </div>
+
+      <ol class="timeline">
+
+        <li class="dec dec--origen rv" data-tipo="origen">
+          <div class="dec-date"><span class="d">Jun</span><span class="y">2026</span></div>
+          <div class="dec-card">
+            <div class="dec-top"><span class="chip chip--propio">Punto de partida</span><h3>LAZULform: cribado con sustitutos</h3></div>
+            <p>
+              Cribado con dos sustitutos de la lazurita, cemento Portland y esmalte vitrificable, elegidos por su
+              densidad, en resina SLA y en PLA para FDM. Ambas rutas convergieron en cargas de 7 a 11 % en peso
+              (wt%), muy por debajo del 20 a 50 wt% habitual en epoxi de curado químico. En SLA el curado disminuyó
+              al subir la carga; la interferencia de las partículas con la radiación ultravioleta es una explicación
+              posible, por comprobar. En FDM costó lograr una dispersión homogénea (Cabezas y López, 2026).
+            </p>
+            <p class="porque"><b>Límite.</b> No se trabajó con lapislázuli real. El rango es <mark>exploratorio</mark>, no una predicción.</p>
+          </div>
+        </li>
+
+        <li class="dec rv" data-tipo="rumbo">
+          <div class="dec-date"><span class="d">Ago</span><span class="y">2026</span></div>
+          <div class="dec-card">
+            <div class="dec-top"><span class="chip chip--rumbo">Rumbo</span><h3>Nuevo título y nuevo foco</h3></div>
+            <div class="cmp">
+              <div class="antes"><span class="lbl">Antes</span><p>Título <em>Agencia Patrimonial Performativa</em>, con el Registro Civil como sitio de intervención.</p></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="ahora"><span class="lbl">Ahora</span><p><em>Inteligencia material del lapislázuli chileno</em>: el foco está en el material, sus rutas de fabricación y las categorías de aplicación que el desempeño medido permita justificar.</p></div>
+            </div>
+            <p class="porque"><b>Por qué.</b> Tras la entrega del Taller de Investigación Proyectual, la formulación se amplió desde un sitio único hacia el patrimonio del lapislázuli en general.</p>
+          </div>
+        </li>
+
+        <li class="dec rv" data-tipo="alcance">
+          <div class="dec-date"><span class="d">5 y 11 sep</span><span class="y">2026</span></div>
+          <div class="dec-card">
+            <div class="dec-top"><span class="chip chip--alcance">Alcance</span><h3>De 1.107 a 304 probetas</h3></div>
+            <div class="cmp">
+              <div class="antes"><span class="lbl">Antes</span><p>Diseño ideal con todas las variables cruzadas: 1.107 probetas, unos 610 g de mineral.</p></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="ahora"><span class="lbl">Ahora</span><p>Plan ejecutable de 304 probetas en 7 bloques secuenciales, unos 170 g de mineral.</p></div>
+            </div>
+            <p class="porque"><b>Por qué.</b> El diseño ideal excede el pigmento recuperable de los 3 kg de remanente, entre 540 y 855 g por el método pastello. <mark>La restricción real es la materia prima, no el tiempo</mark> (Cabezas, 2026a).</p>
+          </div>
+        </li>
+
+        <li class="dec rv" data-tipo="correccion">
+          <div class="dec-date"><span class="d">11 sep</span><span class="y">2026</span></div>
+          <div class="dec-card">
+            <div class="dec-top"><span class="chip chip--correccion">Corrección</span><h3>Ruta SLA: resina blanca con carga mineral</h3></div>
+            <div class="cmp">
+              <div class="antes"><span class="lbl">Antes</span><p>Se había concluido, por error, que la ruta SLA solo llevaría resina base sin mineral.</p></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="ahora"><span class="lbl">Ahora</span><p>Resina blanca con carga mineral (eSUN eResin-PLA Pro, 405 nm, disponible en Chile) en lugar de la transparente. Se descartaron proveedores sin distribuidor local por las restricciones de envío de mercancía peligrosa.</p></div>
+            </div>
+            <p class="porque"><b>Por qué.</b> Zattera et al. (2024) reportan cargas de 40 a 60 wt% en resinas dentales profesionales. Las resinas LCD de consumo no alcanzan ese rango, así que el tope realista de esta tesis es cerca de 20 wt% (Cabezas, 2026b). Alparslan et al. (2026) sitúan el óptimo cerca de 8 wt%, dentro del rango ya validado.</p>
+          </div>
+        </li>
+
+        <li class="dec rv" data-tipo="alcance">
+          <div class="dec-date"><span class="d">11 sep</span><span class="y">2026</span></div>
+          <div class="dec-card">
+            <div class="dec-top"><span class="chip chip--alcance">Alcance</span><h3>Ruta FDM: una sola línea base de PLA</h3></div>
+            <div class="cmp">
+              <div class="antes"><span class="lbl">Antes</span><p>Tres opciones de compra abiertas: PLA 3D850 virgen, un grado local (Luminy LX175) y un PLA genérico económico.</p></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="ahora"><span class="lbl">Ahora</span><p>PLA virgen NatureWorks Ingeo 3D850, grado monofilamento, como línea base única, con carga de 7 a 11 wt%.</p></div>
+            </div>
+            <p class="porque"><b>Por qué.</b> Mantiene la reproducibilidad de los ensayos de tracción (ASTM D638) con un material de especificación conocida (NatureWorks, 2026; Plamadiala et al., 2025).</p>
+          </div>
+        </li>
+
+        <li class="dec rv" data-tipo="correccion">
+          <div class="dec-date"><span class="d">3 oct</span><span class="y">2026</span></div>
+          <div class="dec-card">
+            <div class="dec-top"><span class="chip chip--correccion">Corrección</span><h3>Cargas nominales, no reales</h3></div>
+            <div class="cmp">
+              <div class="antes"><span class="lbl">Antes</span><p>Cargas de 7, 15 y 25 wt%, calculadas como «porcentaje por mililitro».</p></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="ahora"><span class="lbl">Ahora</span><p>Cargas reales estimadas de 6 a 7, 12 a 13 y 18 a 20 wt%. Se rotulan como <mark>carga nominal</mark>.</p></div>
+            </div>
+            <p class="porque"><b>Por qué.</b> El porcentaje por mililitro no equivale a peso en peso, y además hubo pérdida de polvo en el filtro de 190 µm (Cabezas, 2026c).</p>
+          </div>
+        </li>
+
+        <li class="dec rv" data-tipo="rumbo">
+          <div class="dec-date"><span class="d">16 oct</span><span class="y">2026</span></div>
+          <div class="dec-card">
+            <div class="dec-top"><span class="chip chip--rumbo">Rumbo</span><h3>El desafío central se redefine</h3></div>
+            <div class="cmp">
+              <div class="antes"><span class="lbl">Antes</span><p>«Qué hacer con la merma», una pregunta que ya anticipa una solución técnica.</p></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="ahora"><span class="lbl">Ahora</span><p>La sostenibilidad social, económica y ambiental de los oficios tradicionales que dependen de recursos naturales limitados.</p></div>
+            </div>
+            <p class="porque"><b>Por qué.</b> No es un problema de tecnología ni de manufactura, sino de continuidad cultural, viabilidad económica y oportunidad territorial. Acuerdo entre ambas autoras.</p>
+          </div>
+        </li>
+
+        <li class="dec rv" data-tipo="rumbo">
+          <div class="dec-date"><span class="d">16 a 19 oct</span><span class="y">2026</span></div>
+          <div class="dec-card">
+            <div class="dec-top"><span class="chip chip--rumbo">Rumbo</span><h3>La rama de Valeska López cambia de eje</h3></div>
+            <div class="cmp">
+              <div class="antes"><span class="lbl">Antes</span><p>Bienestar en espacios institucionales (Registro Civil), luego un eje normativo y legal del abandono estatal (Decreto 62, SERNAGEOMIN).</p></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="ahora"><span class="lbl">Ahora</span><p>Actores, cadena de valor y pertinencia territorial y patrimonial, con el marco POG y SET. Reparto: Fernanda, desarrollo material; Valeska, actores y territorio.</p></div>
+            </div>
+            <p class="porque"><b>Por qué.</b> La neuroarquitectura es un estudio aparte. El capítulo de contribución del 17 de octubre confirmó el reparto. «Abandono estatal» queda como tesis crítica que se sostiene con datos y fuentes, no como hecho dado. Próximo paso conjunto: <mark>elegir una pieza y un actor concretos</mark>.</p>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- 2. AVANCE -->
+  <section id="avance" aria-labelledby="t-av">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="num">02 · AVANCE</span>
+        <h2 id="t-av">Dónde estamos hoy</h2>
+        <p>
+          La etapa de mediana resolución sensorial en resina está hecha. Se imprimieron 15 benchies XP2 de
+          validación con polvo A (molino 2, sin tamizar) a 7, 15 y 25 wt% nominal, más un control de resina pura.
+          La resina curó e imprimió con las tres cargas (Cabezas, 2026c).
+        </p>
+      </div>
+
+      <ol class="steps rv" aria-label="Progresión de prototipos por nivel de resolución">
+        <li class="hecho">
+          <span class="st">Jun 2026</span>
+          <h4>Baja resolución</h4>
+          <span class="chip chip--hecho">Hecha</span>
+          <p>Cribado con sustitutos. El rango de carga converge en 7 a 11 wt%.</p>
+        </li>
+        <li class="hecho">
+          <span class="st">Oct 2026</span>
+          <h4>Mediana resolución sensorial</h4>
+          <span class="chip chip--hecho">Hecha, preliminar</span>
+          <p>15 benchies con polvo más un control. Factibilidad preliminar de proceso.</p>
+        </li>
+        <li>
+          <span class="st">Por iniciar</span>
+          <h4>Alta resolución</h4>
+          <span class="chip chip--confirmar">Pendiente</span>
+          <p>Polvo tamizado y probetas para ensayo. Su alcance dentro de la tesis está por definir.</p>
+        </li>
+      </ol>
+      <p class="note-fdm rv"><b>Ruta FDM.</b> El material está decidido (PLA 3D850), pero no hay compra ni extrusión registradas. La simulación actual usa una pistola de calor de 60 W, no una extrusora.</p>
+
+      <div class="strip rv">
+        <figure>
+          <img src="../assets/img/prototipo-control.jpg" width="760" height="760" loading="lazy" alt="Benchy XP2 de validación en resina transparente sin polvo, visto a contraluz: translucidez muy alta y relieves nítidos.">
+          <figcaption><b>Control</b> · sin polvo</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/prototipo-7wt.jpg" width="760" height="760" loading="lazy" alt="Benchy XP2 con 7 % de polvo de lapislázuli en peso nominal, a contraluz: gris translúcido con el detalle fino todavía bien definido.">
+          <figcaption><b>7 wt%</b> · nominal</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/prototipo-15wt.jpg" width="760" height="760" loading="lazy" alt="Benchy XP2 con 15 % de polvo de lapislázuli en peso nominal, a contraluz: azul grisáceo, translucidez media.">
+          <figcaption><b>15 wt%</b> · nominal</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/prototipo-25wt.jpg" width="760" height="760" loading="lazy" alt="Benchy XP2 con 25 % de polvo de lapislázuli en peso nominal, a contraluz: azul oscuro casi opaco, con luz solo en algunos agujeros.">
+          <figcaption><b>25 wt%</b> · nominal</figcaption>
+        </figure>
+      </div>
+      <p class="caption rv">Benchies XP2 a contraluz. Fotografías propias.</p>
+
+      <div class="tbl rv" role="region" aria-label="Resultados de la prueba en resina" tabindex="0">
+        <table>
+          <caption>Resultados de la prueba en resina, por carga nominal</caption>
+          <thead>
+            <tr><th scope="col">Criterio</th><th scope="col">Control</th><th scope="col">7 %</th><th scope="col">15 %</th><th scope="col">25 %</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Curó completo</th><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+            <tr>
+              <th scope="row">Translucidez</th>
+              <td><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Muy alta</td>
+              <td><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Alta</td>
+              <td><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>Media</td>
+              <td><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>Muy baja</td>
+            </tr>
+            <tr><th scope="row">Contraste del detalle fino</th><td>Alto</td><td>Alto</td><td>Medio</td><td>Medio a bajo</td></tr>
+            <tr><th scope="row">Fuerza al desprender</th><td>Sin dato</td><td>Referencia</td><td>Mayor</td><td>La mayor</td></tr>
+            <tr><th scope="row">Tacto</th><td>Resina sin carga</td><td>Como pigmento</td><td>Como pigmento</td><td>Como pigmento</td></tr>
+            <tr><th scope="row">Agujeros visibles con luz (de 13)</th><td>No evaluable</td><td>Unos 8</td><td>Unos 8</td><td>1 limpio y 3 grises</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption rv">Escala ordinal construida a partir de fotos y observación táctil, sin medición instrumental. Piezas: control (1), 7 % (4), 15 % (5) y 25 % (5).</p>
+
+      <div class="two rv">
+        <div class="box box--si">
+          <h4><span class="chip chip--propio">Medición propia</span> Lo que el resultado sí dice</h4>
+          <p>La resina fotocurable cura e imprime con polvo de lapislázuli sin tamizar hasta una carga nominal de 25 wt%. Es una factibilidad preliminar de proceso.</p>
+        </div>
+        <div class="box box--no">
+          <h4><span class="chip chip--no">Límites</span> Lo que todavía no dice</h4>
+          <ul>
+            <li>No hay validación mecánica, granulométrica ni colorimétrica.</li>
+            <li>Las réplicas son impresiones consecutivas de una misma mezcla, no preparaciones independientes.</li>
+            <li>No hay serie con polvo B ni medición instrumental.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hallazgo rv">
+        <h3>Un hallazgo incómodo: los agujeros no atraviesan</h3>
+        <p>Ninguna pieza abre los agujeros pasantes del benchy, <mark>ni el control sin polvo</mark>. Por lo tanto, el problema no viene del polvo. Las causas posibles, de más a menos plausible y todavía sin probar, son:</p>
+        <ol>
+          <li>Exposición de las capas base de 50 s, unas 14 veces la normal, cuando se recomiendan entre 8 y 12 veces (Core Electronics, s. f.).</li>
+          <li>Resina transparente sin pigmento, que cura más profundo con la misma dosis (Vastamäki, 2019).</li>
+          <li>Resolución de la máquina en diámetros menores de 0,5 mm.</li>
+          <li>Nivelación manual de la plataforma.</li>
+          <li>Resina residual durante el post-curado.</li>
+        </ol>
+        <p class="next"><b>Próxima prueba.</b> Repetir el control con una base de 15 a 20 s y medir la profundidad curada con una aguja.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ESTUDIOS -->
+  <section id="estudios" aria-labelledby="t-est">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="num">03 · ESTUDIOS</span>
+        <h2 id="t-est">Estudios que sostienen las decisiones</h2>
+        <p>
+          Lo ya leído y clasificado, agrupado por la decisión que respalda. Todos son datos de literatura, no
+          mediciones propias, y cada uno indica qué implica para la tesis.
+        </p>
+      </div>
+
+      <div class="grupo rv">
+        <h3>Post-curado y calibración en SLA</h3>
+        <div class="estudios">
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>Cheadle et al. (2025)</h4>
+            <p>Sugieren un post-curado entre 35 y 80 °C, de 5 a 90 min. La temperatura pesa más que el tiempo.</p>
+            <p class="imp"><b>Implicancia.</b> Es el punto de partida del protocolo de post-curado que falta.</p>
+          </article>
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>Alparslan et al. (2026)</h4>
+            <p>Resina SLA con ceniza de hueso de pescado: 30 µm de capa y 12 s de exposición como referencia, con un óptimo cerca de 8 wt%.</p>
+            <p class="imp"><b>Implicancia.</b> Respalda el rango de 7 a 11 wt% ya validado y da parámetros iniciales de impresión.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="grupo rv">
+        <h3>Límite de carga</h3>
+        <div class="estudios">
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>Zattera et al. (2024)</h4>
+            <p>Reportan cargas de 40 a 60 wt% en resinas dentales profesionales. Hoy solo se dispone del resumen.</p>
+            <p class="imp"><b>Implicancia.</b> Las resinas LCD de consumo no alcanzan ese rango: el tope realista es cerca de 20 wt%, con recalibración de la exposición en cada escalón.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="grupo rv">
+        <h3>Color y granulometría del lapislázuli</h3>
+        <div class="estudios">
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>Tauson et al. (2026)</h4>
+            <p>La fracción fina (menor de 40 µm) se decolora al calcinarla, y la gruesa adquiere un tono violeta.</p>
+            <p class="imp"><b>Implicancia.</b> Hay que fijar la fracción granulométrica antes de comparar colores.</p>
+          </article>
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>Kremer Pigmente (2010)</h4>
+            <p>Ficha técnica de lapislázuli chileno de 25 a 38 µm.</p>
+            <p class="imp"><b>Implicancia.</b> Comprar unos gramos da un patrón externo de bajo costo para la caracterización de color.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="grupo rv">
+        <h3>Ruta FDM y PLA compuesto</h3>
+        <div class="estudios">
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>Khan et al. (2023)</h4>
+            <p>Polvo de pizarra de desecho en PLA para filamento FDM. La resistencia a la flexión máxima, 93,25 MPa, se alcanza con 10 wt%.</p>
+            <p class="imp"><b>Implicancia.</b> Es el caso más cercano a esta tesis y cae dentro del rango de carga ya validado.</p>
+          </article>
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>Plamadiala et al. (2025)</h4>
+            <p>Revisan los aditivos en filamentos de PLA para FDM y confirman que los refuerzos minerales cambian la rigidez y la resistencia a la tracción.</p>
+            <p class="imp"><b>Implicancia.</b> Sustenta la elección de PLA como matriz y la medición de tracción.</p>
+          </article>
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>Kantaros et al. (2023)</h4>
+            <p>Revisan filamentos cargados para FDM y los riesgos de extrusión, atasco y adhesión.</p>
+            <p class="imp"><b>Implicancia.</b> Anticipa los problemas de proceso que el compuesto comparte con otros filamentos técnicos.</p>
+          </article>
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>Liu et al. (2026)</h4>
+            <p>Hasta el doble de diferencia en elongación solo por la orientación de impresión, en FDM con PEEK.</p>
+            <p class="imp"><b>Implicancia.</b> Justifica fijar y reportar una sola orientación para todas las probetas de una condición.</p>
+          </article>
+          <article class="estudio">
+            <span class="chip chip--lit">Dato de literatura</span>
+            <h4>NatureWorks (2026)</h4>
+            <p>Ficha técnica del PLA Ingeo 3D850, grado monofilamento: secar 4 horas a 60 °C antes de extruir.</p>
+            <p class="imp"><b>Implicancia.</b> Fija la preparación del material base antes de cada extrusión.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="grupo rv">
+        <h3>Aportes originales posibles y lecturas pendientes</h3>
+        <div class="estudios">
+          <article class="estudio estudio--pend">
+            <span class="chip chip--confirmar">Sin desarrollar</span>
+            <h4>Dos aportes originales</h4>
+            <p>La pirita como agente óptico en matriz polimérica, que depende de medir la transmitancia. La luminiscencia del Mn²⁺ de la wollastonita tras el embebido, que depende del acceso al microscopio electrónico (CL-SEM).</p>
+          </article>
+          <article class="estudio estudio--pend">
+            <span class="chip chip--confirmar">Por leer</span>
+            <h4>Tres lecturas pendientes</h4>
+            <p>Un estudio sobre tratamiento con silano antes de extruir, para decidir si el lapislázuli lo necesita. El texto completo de Zattera et al. (2024). El trabajo original de Tauson y colaboradores de 1998, hoy conocido solo a través de Tauson et al. (2026).</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LO QUE SIGUE -->
+  <section id="ruta" aria-labelledby="t-ruta">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="num">04 · LO QUE SIGUE</span>
+        <h2 id="t-ruta">Bloqueos y ruta hasta marzo de 2027</h2>
+        <p>
+          <mark>No falta información: faltan decisiones de gestión y compras.</mark> Los cinco bloqueos que se
+          marcaron el 5 de septiembre siguen así al 28 de octubre (Cabezas, 2026b).
+        </p>
+      </div>
+
+      <div class="tbl tbl--stack rv" role="region" aria-label="Estado de los bloqueos" tabindex="0">
+        <table>
+          <caption>Estado de los cinco bloqueos principales</caption>
+          <thead>
+            <tr><th scope="col">Bloqueo</th><th scope="col">Estado al 28 de octubre</th><th scope="col">Qué falta</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pesar las fracciones del remanente</th><td data-l="Estado al 28 de octubre"><span class="chip chip--confirmar">Por confirmar</span><br>Sin registro de avance</td><td data-l="Qué falta">Pesar con balanza las fracciones de hasta 2 cm y de más de 2 cm.</td></tr>
+            <tr><th scope="row">Molienda y clasificación</th><td data-l="Estado al 28 de octubre"><span class="chip chip--parcial">Parcial</span><br>El polvo A ya se molió; los cortes de 25 y 38 µm no están hechos</td><td data-l="Qué falta">Enviar la solicitud de molienda y definir el método de clasificación, húmedo o por aire.</td></tr>
+            <tr><th scope="row">Extrusora con husillo real</th><td data-l="Estado al 28 de octubre"><span class="chip chip--abierto">Abierto</span><br>Sin modelo definido</td><td data-l="Qué falta">Cotizar y decidir entre comprar una o usar la de la universidad.</td></tr>
+            <tr><th scope="row">Post-curado UV</th><td data-l="Estado al 28 de octubre"><span class="chip chip--abierto">Abierto</span><br>Sin protocolo escrito</td><td data-l="Qué falta">Protocolo escrito y equipo consistente. Hoy se usa una lámpara de manicure de 36 W con ciclos de 90 s; el número de ciclos está por confirmar.</td></tr>
+            <tr><th scope="row">Máquina universal de ensayos</th><td data-l="Estado al 28 de octubre"><span class="chip chip--confirmar">Por confirmar</span><br>Sin registro de consulta</td><td data-l="Qué falta">Confirmar la capacidad en kN y los accesorios de flexión de tres puntos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="menores rv">Siguen abiertos tres bloqueos menores: el equipo de protección para el polvo respirable (se debe resolver antes de la molienda), el criterio numérico de viabilidad y el acceso al microscopio electrónico.</p>
+
+      <h3 class="rv" style="margin-top:2.5rem">Ruta propuesta <span class="chip chip--confirmar" style="vertical-align:middle;margin-left:0.5rem">Por validar</span></h3>
+      <ol class="ruta rv" aria-label="Ruta propuesta de noviembre de 2026 a marzo de 2027">
+        <li>
+          <span class="mes">Nov 2026</span>
+          <ul>
+            <li>Pesar el remanente y enviar la solicitud de molienda.</li>
+            <li>Confirmar máquina de ensayos, equipo de protección y extrusora.</li>
+            <li>Comprar PLA 3D850 y resina eSUN.</li>
+            <li>Aprobar el criterio de viabilidad.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="mes">Dic 2026</span>
+          <ul>
+            <li>Escribir el protocolo de post-curado.</li>
+            <li>Calibrar la exposición de la resina cargada y la torre de temperatura del filamento.</li>
+            <li>Piloto SLA con 8 wt% y control repetido con base de 15 a 20 s.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="mes">Ene 2027</span>
+          <ul>
+            <li>Primer bloque de probetas, 110 de las 304, con la formulación de referencia.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="mes">Feb 2027</span>
+          <ul>
+            <li>Resto de los bloques, análisis de Weibull y transmitancia.</li>
+            <li>Un aporte original con dato medido, pirita o Mn²⁺.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="mes">Mar 2027</span>
+          <ul>
+            <li>Procesamiento y redacción de resultados.</li>
+            <li>Documento final.</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="caption rv">Es una propuesta de reprogramación, no una decisión tomada. Se presenta para validarla con la profesora guía.</p>
+    </div>
+  </section>
+
+  <!-- 5. SOLICITUDES -->
+  <section id="solicitudes" aria-labelledby="t-sol">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="num">05 · QUÉ SE NECESITA</span>
+        <h2 id="t-sol">Cinco decisiones de la profesora guía</h2>
+        <p>Sin estas definiciones, el calendario de ensayos de enero y febrero de 2027 no puede comprometerse.</p>
+      </div>
+
+      <ol class="asks">
+        <li class="destacada rv">
+          <div>
+            <h3>Aprobar el criterio de viabilidad antes de ensayar</h3>
+            <p>Definirlo después de ver los resultados invitaría a acomodarlo. La propuesta es:</p>
+            <ul class="pills" aria-label="Umbrales propuestos">
+              <li>Flexión ≥ 26 MPa</li>
+              <li>Weibull m ≥ 10</li>
+              <li>Transmitancia ≥ 15 %</li>
+              <li>ΔE ≤ 5</li>
+              <li>Estabilidad de color Δ ≤ 3</li>
+              <li>Proceso con ≥ 80 % de éxito</li>
+            </ul>
+          </div>
+        </li>
+        <li class="rv">
+          <div>
+            <h3>Orientar el alcance de la rama FDM</h3>
+            <p>¿La extrusora propia es obligatoria para la tesis, o basta con filamento compuesto de proveedor?</p>
+          </div>
+        </li>
+        <li class="rv">
+          <div>
+            <h3>Confirmar el acceso a equipos</h3>
+            <p>La máquina universal de ensayos y el microscopio electrónico (CL-SEM).</p>
+          </div>
+        </li>
+        <li class="rv">
+          <div>
+            <h3>Validar el plan de 304 probetas</h3>
+            <p>Su orden por bloques es lo que resuelve la falta de material para el diseño ideal.</p>
+          </div>
+        </li>
+        <li class="rv">
+          <div>
+            <h3>Definir el criterio sobre la alta resolución</h3>
+            <p>Si el polvo tamizado y las subcargas de color forman parte de la tesis o quedan como trabajo posterior.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="conjunto rv"><b>Entre las dos autoras.</b> Falta elegir en conjunto una pieza y un actor concretos, y revisar si la ruta de materia prima (molienda y clasificación) calza con la cadena de actores de la rama de Valeska López.</p>
+    </div>
+  </section>
+
+  <!-- 6. RECURSOS -->
+  <section id="recursos" aria-labelledby="t-rec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="num">06 · RECURSOS</span>
+        <h2 id="t-rec">Presentaciones y materiales</h2>
+        <p>Los entregables anteriores, publicados con la misma plantilla de diseño.</p>
+      </div>
+      <div class="recursos">
+        <a class="recurso rv" href="../presentaciones/resumen-tesis-nuevo-profesor/">
+          <h3>Resumen de tesis para la comisión</h3>
+          <p>Desafío, propósito, mapa de decisiones, prototipado y viabilidad. Fue redactado el 16 de octubre: el eje de la rama de Valeska López se reformuló el 19 de octubre, como se ve en la sección de decisiones.</p>
+          <span class="m">13 diapositivas · PDF 16:9 · Oct 2026</span>
+        </a>
+        <a class="recurso rv" href="../presentaciones/prototipado-mediana-resolucion-resina/">
+          <h3>Prototipado en resina con lapislázuli</h3>
+          <p>Entrega final del Taller de Prototipos: la resina cura con polvo a tres cargas, qué perciben la vista y el tacto, y por qué los agujeros no atraviesan.</p>
+          <span class="m">9 diapositivas · PDF 16:9 · Oct 2026</span>
+        </a>
+        <a class="recurso rv" href="../presentaciones/tarea1-taller-prototipos/">
+          <h3>Material compuesto de lapislázuli</h3>
+          <p>Subsistemas del banco de pruebas por nivel de resolución y resultados de la Evaluación 3, incluyendo lo que no funcionó en la ruta SLA.</p>
+          <span class="m">16 diapositivas · PDF 16:9 · Sep 2026</span>
+        </a>
+        <a class="recurso rv" href="../plantillas/presentaciones/">
+          <h3>Plantilla de presentaciones</h3>
+          <p>33 diapositivas, cada una con un layout distinto, exportables a PDF con una página por diapositiva. Es la base de diseño de esta página.</p>
+          <span class="m">HTML · 33 layouts · Instrucciones</span>
+        </a>
+      </div>
+
+      <details class="rv">
+        <summary>Limitaciones vigentes</summary>
+        <p>Réplicas no independientes; sin serie con polvo B; sin medición instrumental; carga real desconocida por un error de cálculo y por la pérdida en el filtro de 190 µm; granulometría desconocida hasta el tamizado; post-curado manual y desigual; iluminación variable en las fotografías.</p>
+      </details>
+
+      <div class="refs">
+        <h2>Referencias</h2>
+        <p>Alparslan, C., Minaz, M., Baysal, E., Yentimur, M. F., Koçar, O., y Bayraktar, Ş. (2026). Mechanical enhancement and fracture mechanisms of SLA photopolymer composites reinforced with fish bone ash. <i>Polymers, 18</i>(11), Artículo 1348.</p>
+        <p>Cabezas, F. (2026a). <i>Informe integral de investigación, 5 de septiembre de 2026</i> [Informe interno no publicado]. Magíster en Ciencias del Diseño, Universidad Adolfo Ibáñez.</p>
+        <p>Cabezas, F. (2026b). <i>Informe integral de revisión del proyecto, versión 2</i> [Informe interno no publicado]. Magíster en Ciencias del Diseño, Universidad Adolfo Ibáñez.</p>
+        <p>Cabezas, F. (2026c). <i>Informe interno, prototipo de mediana resolución en resina con lapislázuli (Taller de Prototipos)</i> [Informe interno no publicado]. Magíster en Ciencias del Diseño, Universidad Adolfo Ibáñez.</p>
+        <p>Cabezas, F., y López S., V. (2026). <i>Evaluación 3: Prototipado aplicado y estrategias sostenibles</i> [Documento de trabajo, Inteligencia Material]. Magíster en Ciencias del Diseño, Universidad Adolfo Ibáñez.</p>
+        <p>Cheadle, A. M. G., Maier, E., Palin, W. M., Tomson, P. L., Poologasundarampillai, G., y Hadis, M. A. (2025). The impact of modifying 3D printing parameters on mechanical strength and physical properties in vat photopolymerisation. <i>Scientific Reports, 15</i>, Artículo 12592. <a href="https://doi.org/10.1038/s41598-025-97294-8">https://doi.org/10.1038/s41598-025-97294-8</a></p>
+        <p>Core Electronics. (s. f.). <i>Optimal layer exposure time for perfect resin prints</i> [Tutorial]. <a href="https://core-electronics.com.au/tutorials/perfect-resin-print-exposure-setting.html">https://core-electronics.com.au/tutorials/perfect-resin-print-exposure-setting.html</a></p>
+        <p>Kantaros, A., Soulis, E., Petrescu, F. I. T., y Ganetsos, T. (2023). Advanced composite materials utilized in FDM/FFF 3D printing manufacturing processes: The case of filled filaments. <i>Materials, 16</i>(18), Artículo 6210. <a href="https://doi.org/10.3390/ma16186210">https://doi.org/10.3390/ma16186210</a></p>
+        <p>Khan, I., Kumar, N., Yadav, J. S., Choudhary, M., Chauhan, A., y Singh, T. (2023). Utilization of waste slate powder in poly(lactic acid) based composite for 3D printer filament. <i>Journal of Materials Research and Technology, 24</i>, 703–714. <a href="https://doi.org/10.1016/j.jmrt.2023.03.046">https://doi.org/10.1016/j.jmrt.2023.03.046</a></p>
+        <p>Kremer Pigmente GmbH &amp; Co. KG. (2010). <i>Lapis lazuli from Chile: Specification sheet</i> [Ficha técnica, producto 10562].</p>
+        <p>Liu, K., Chen, W., Shan, F., Wang, H., y Li, K. (2026). Printing-path-dominated anisotropy in FDM-PEEK: Modulation by build orientation for tensile and shear performance. <i>Polymers, 18</i>(1), Artículo 41.</p>
+        <p>NatureWorks LLC. (2026, 12 de enero). <i>Ingeo™ biopolymer 3D850 monofilament grade: Technical data sheet</i> [Ficha técnica].</p>
+        <p>Plamadiala, I., Croitoru, C., Pop, M. A., y Roata, I. C. (2025). Enhancing polylactic acid (PLA) performance: A review of additives in fused deposition modelling (FDM) filaments. <i>Polymers, 17</i>(2), Artículo 191.</p>
+        <p>Quivira, D. (2026, 13 de junio). La trama oculta de la extracción ilegal de lapislázuli en Chile. <i>La Tercera</i>. <a href="https://www.latercera.com/nacional/noticia/crisis-de-lapislazuli-el-complejo-panorama-de-la-piedra-nacional-de-chile/">https://www.latercera.com/nacional/noticia/crisis-de-lapislazuli-el-complejo-panorama-de-la-piedra-nacional-de-chile/</a></p>
+        <p>Tauson, V. L., Sapozhnikov, A. N., Lipko, S. V., Mikhlin, Y. L., Danilov, B. S., Shendrik, R. Yu., Sofich, D. O., Arsentev, K. Yu., y Belozerova, O. Yu. (2026). Spectroscopic and physicochemical study of the color grain-size effect in lazurite-type minerals. <i>American Mineralogist, 111</i>(1), 47–59. <a href="https://doi.org/10.2138/am-2024-9656">https://doi.org/10.2138/am-2024-9656</a></p>
+        <p>Vastamäki, T. (2019). <i>Stereolithography ceramic 3D-printing</i> [Tesis de maestría, Tampere University].</p>
+        <p>Zattera, A. C. A., Morganti, F. A., Balbinot, G. S., Della Bona, A., y Collares, F. M. (2024). The influence of filler load in 3D printing resin-based composites. <i>Dental Materials</i>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Fernanda Cabezas y Valeska López S.</b> · Magíster en Ciencias del Diseño, Universidad Adolfo Ibáñez</p>
+    <p>Los estados y las cifras corresponden al 28 de octubre de 2026. Los datos experimentales llegan hasta el 3 de octubre de 2026. <a href="../materiales/">Todos los materiales</a> · <a href="../">Portafolio</a></p>
+    <p class="ia">Declaración de uso de inteligencia artificial: la maquetación y la redacción de esta página se hicieron con asistencia de Claude (Claude Code), a partir del informe integral del 28 de octubre de 2026. Los datos, las decisiones y las conclusiones son de las autoras.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var d = document;
+  var els = [].slice.call(d.querySelectorAll('.rv'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  var links = [].slice.call(d.querySelectorAll('.nav li a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          map[e.target.id].setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    Object.keys(map).forEach(function (id) {
+      var s = d.getElementById(id);
+      if (s) so.observe(s);
+    });
+  }
+
+  var btns = [].slice.call(d.querySelectorAll('.filters button'));
+  var decs = [].slice.call(d.querySelectorAll('.dec'));
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      decs.forEach(function (c) {
+        var t = c.getAttribute('data-tipo');
+        c.classList.toggle('is-off', !(f === 'todas' || t === 'origen' || t === f));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
