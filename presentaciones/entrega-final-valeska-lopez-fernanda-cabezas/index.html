@@ -2256,17 +2256,27 @@
 .pp-mx td.hl.has{filter:brightness(1.35)}
 .pp-mx th.hlh{background:#3a4a78!important}
 .pp-mx td.cur{outline:3px solid #d9b25a;outline-offset:-3px;z-index:2}
-.pp-mx td.fd{opacity:.22}
-.pp-mx td.fm{outline:2px solid rgba(255,255,255,.7);outline-offset:-2px}
 .pp-mx td i{font-style:normal;margin:0 .12em;transition:opacity .2s}
 .pp-mx td i.fo{opacity:.2}
-.slide.is-active .pp-mx td.has i{animation:ppFade .5s ease both;animation-delay:calc(.9s + var(--k)*18ms)}
+.slide.is-active .pp-mx td.has i{animation:ppFade .5s ease backwards;animation-delay:calc(.9s + var(--k)*18ms)}
 .pp-leg{position:absolute;z-index:5;background:transparent;border:1.5px solid transparent;border-radius:6px;cursor:pointer;opacity:0}
 .slide.is-active .pp-leg{opacity:1;transition:border-color .2s,background .2s}
 .pp-leg:hover{border-color:rgba(217,178,90,.6)}
 .pp-leg.on{border-color:#d9b25a;background:rgba(217,178,90,.12)}
 .pp-hint{position:absolute;right:92px;bottom:14px;font:500 14px "Courier New",monospace;color:#6f7aa3;opacity:0;letter-spacing:.04em}
 .slide.is-active .pp-hint{animation:ppFade 1s ease 2.2s both}
+
+/* selección y filtros: lo elegido sobresale, el resto se apaga */
+.pp-mx td,.pp-mx th{transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .15s,filter .2s}
+.pp-mx td.has:hover:not(.sel1){filter:brightness(1.4)}
+.pp-mx table.sel td:not(.sel1),.pp-mx table.sel th:not(.hlh){opacity:.14}
+.pp-mx table.sel td.hl{filter:none}
+.pp-mx td.sel1{transform:scale(1.32);z-index:7;outline:3px solid #d9b25a;outline-offset:-3px;filter:brightness(1.12);box-shadow:0 0 0 2px #0a0e1c,0 12px 28px rgba(0,0,0,.7),0 0 26px rgba(217,178,90,.5)}
+.pp-mx table.sel th.hlh{background:#564620!important;color:#fff}
+.pp-mx table.fil th{opacity:.35}
+.pp-mx table.fil td.fd{opacity:.12}
+.pp-mx table.fil td.fm{transform:scale(1.18);z-index:5;outline:2px solid rgba(255,255,255,.85);outline-offset:-2px;filter:brightness(1.1);box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.pp-mx td i.fo{opacity:.18}
 
 .formato-conmutador,#btn-pdf,#slide-counter,#nav-dots{opacity:0;transition:opacity .3s}.formato-conmutador:hover,#btn-pdf:hover,#slide-counter:hover,#nav-dots:hover{opacity:1}
 
@@ -2580,42 +2590,72 @@ document.addEventListener("keydown",function(e){
   if(k==="d"||k==="D"){e.preventDefault();document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true}));}
   else if(k==="a"||k==="A"){e.preventDefault();document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowLeft",bubbles:true}));}
 });
-/* matrices: cursor = resalta fila y columna y explica la interfaz; clic en la leyenda = filtra por tipo */
+/* matrices: cursor = resalta fila y columna; clic en una celda = la destaca y apaga el resto; clic en la leyenda = filtra por tipo */
 var TIPO={M:"Material",A:"Acople físico",E:"Energía",D:"Datos",S:"Control humano"};
+var G="<b style='font-weight:400;color:#d9b25a'>",X="</b>";
 document.querySelectorAll(".pp-mx").forEach(function(mx){
   var sl=mx.closest(".slide"),tbl=mx.querySelector("table"),lab=sl.querySelector("[data-ex=l]"),txt=sl.querySelector("[data-ex=t]");
   var labSp=lab.querySelector("span"),txtSp=txt.querySelector("span"),l0=labSp.textContent,t0=txtSp.innerHTML,fs0=txtSp.style.fontSize;
-  var rows=tbl.rows,filtro=null;
-  function limpia(){tbl.querySelectorAll(".hl,.hlh").forEach(function(x){x.classList.remove("hl","hlh");});}
+  var rows=tbl.rows,filtro=null,sel=null;
+  function limpiaHl(){tbl.querySelectorAll(".hl,.hlh").forEach(function(x){x.classList.remove("hl","hlh");});}
   function nom(i){return rows[i].cells[0].textContent.replace(/^\d+\.\s*/,"").replace(/\*$/,"");}
+  function tipos(t){return t.split("").map(function(x){return TIPO[x];}).join(" + ").toLowerCase();}
+  function texto(td){
+    var r=+td.dataset.r,c=+td.dataset.c,t=td.dataset.t;
+    if(r===c)return "Es el mismo módulo: "+G+nom(r)+X+".";
+    if(t)return G+nom(r)+X+" entrega a "+G+nom(c)+X+": "+tipos(t)+".";
+    return "Sin intercambio directo declarado entre "+G+nom(r)+X+" y "+G+nom(c)+X+".";
+  }
+  function panel(l,t,small){labSp.textContent=l;txtSp.innerHTML=t;txtSp.style.fontSize=small?"30px":fs0;}
+  function panelBase(){
+    if(sel)panel("FILA "+sel.dataset.r+", COLUMNA "+sel.dataset.c+" · FIJADA",texto(sel),true);
+    else if(filtro){var n=tbl.querySelectorAll("td.fm").length;panel("FILTRO: "+TIPO[filtro].toUpperCase(),G+n+X+" interfaces incluyen "+TIPO[filtro].toLowerCase()+". Clic de nuevo en "+filtro+" para quitar el filtro.",true);}
+    else panel(l0,t0,false);
+  }
   tbl.addEventListener("mouseover",function(e){
+    if(sel)return;
     var td=e.target.closest("td");if(!td)return;
-    var r=+td.dataset.r,c=+td.dataset.c;limpia();
-    for(var j=1;j<rows[r].cells.length;j++)rows[r].cells[j].classList.add("hl");
-    for(var i=1;i<rows.length;i++)rows[i].cells[c].classList.add("hl");
-    rows[r].cells[0].classList.add("hlh");rows[0].cells[c].classList.add("hlh");
-    labSp.textContent="FILA "+r+", COLUMNA "+c;txtSp.style.fontSize="30px";
-    var t=td.dataset.t;
-    if(r===c)txtSp.innerHTML="Es el mismo módulo: <b style='font-weight:400;color:#d9b25a'>"+nom(r)+"</b>.";
-    else if(t)txtSp.innerHTML="<b style='font-weight:400;color:#d9b25a'>"+nom(r)+"</b> entrega a <b style='font-weight:400;color:#d9b25a'>"+nom(c)+"</b>: "+t.split("").map(function(x){return TIPO[x];}).join(" + ").toLowerCase()+".";
-    else txtSp.innerHTML="Sin intercambio directo declarado entre <b style='font-weight:400;color:#d9b25a'>"+nom(r)+"</b> y <b style='font-weight:400;color:#d9b25a'>"+nom(c)+"</b>.";
+    var r=+td.dataset.r,c=+td.dataset.c;
+    if(!filtro){
+      limpiaHl();
+      for(var j=1;j<rows[r].cells.length;j++)rows[r].cells[j].classList.add("hl");
+      for(var i=1;i<rows.length;i++)rows[i].cells[c].classList.add("hl");
+      rows[r].cells[0].classList.add("hlh");rows[0].cells[c].classList.add("hlh");
+    }
+    panel("FILA "+r+", COLUMNA "+c,texto(td),true);
   });
-  tbl.addEventListener("mouseleave",function(){limpia();labSp.textContent=l0;txtSp.innerHTML=t0;txtSp.style.fontSize=fs0;});
-  function aplica(){
+  tbl.addEventListener("mouseleave",function(){limpiaHl();panelBase();});
+  function aplicaSel(){
+    tbl.querySelectorAll("td.sel1").forEach(function(x){x.classList.remove("sel1");});
+    tbl.querySelectorAll("th.hlh").forEach(function(x){x.classList.remove("hlh");});
+    tbl.classList.toggle("sel",!!sel);
+    if(sel){limpiaHl();sel.classList.add("sel1");rows[+sel.dataset.r].cells[0].classList.add("hlh");rows[0].cells[+sel.dataset.c].classList.add("hlh");}
+    panelBase();
+  }
+  function aplicaFiltro(){
     sl.querySelectorAll(".pp-leg").forEach(function(b){b.classList.toggle("on",b.dataset.t===filtro);});
+    tbl.classList.toggle("fil",!!filtro);
     tbl.querySelectorAll("td").forEach(function(td){
       var t=td.dataset.t||"";td.classList.remove("fd","fm");
-      if(filtro&&t){td.classList.add(t.indexOf(filtro)>=0?"fm":"fd");}
-      else if(filtro&&!t){td.classList.add("fd");}
+      if(filtro)td.classList.add(t.indexOf(filtro)>=0?"fm":"fd");
       td.querySelectorAll("i").forEach(function(i){i.classList.toggle("fo",!!filtro&&i.dataset.l!==filtro);});
     });
+    panelBase();
   }
-  sl.querySelectorAll(".pp-leg").forEach(function(b){b.addEventListener("click",function(){filtro=(filtro===b.dataset.t)?null:b.dataset.t;aplica();});});
+  function quitaSel(){sel=null;aplicaSel();}
+  function ponFiltro(t){if(sel)quitaSel();filtro=(filtro===t)?null:t;limpiaHl();aplicaFiltro();}
+  tbl.addEventListener("click",function(e){
+    var td=e.target.closest("td");
+    if(!td||!td.classList.contains("has")){if(sel)quitaSel();return;}
+    if(filtro){filtro=null;aplicaFiltro();}
+    sel=(sel===td)?null:td;aplicaSel();
+  });
+  sl.addEventListener("click",function(e){if(sel&&!e.target.closest("table")&&!e.target.closest(".pp-leg"))quitaSel();});
+  sl.querySelectorAll(".pp-leg").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();ponFiltro(b.dataset.t);});});
   document.addEventListener("keydown",function(e){
     if(!sl.classList.contains("is-active"))return;
-    var k=(e.key||"").toUpperCase();
-    if(e.key==="Escape"||e.key==="0"){filtro=null;aplica();}
-    else if(/^[1-5]$/.test(e.key)){var t="MAEDS"[+e.key-1];filtro=(filtro===t)?null:t;aplica();}
+    if(e.key==="Escape"||e.key==="0"){if(sel)quitaSel();if(filtro){filtro=null;aplicaFiltro();}}
+    else if(/^[1-5]$/.test(e.key))ponFiltro("MAEDS"[+e.key-1]);
   });
 });
 })();
