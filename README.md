@@ -15,6 +15,7 @@ investigación y materiales de trabajo. Todo abierto y documentado.
 | `/materiales/` | Índice de todo lo publicado (plantillas y presentaciones) |
 | `/plantillas/presentaciones/` | Plantilla de presentaciones: 33 layouts, exportable a PDF |
 | `/tesis/` | Página de avance de la tesis, con fondo claro: decisiones desde LAZULform, progreso del prototipado, estudios y solicitudes a la profesora guía (actualización 28 oct 2026) |
+| `/tesis/cartografia/` | Mapa interactivo de la cartografía del caso con la distribución concéntrica del template (foto del 2026-12-12): 78 notas, 8 ramas, escenarios, riesgos, brechas, tareas y relaciones. Funciona en computador y teléfono |
 | `/presentaciones/prototipado-mediana-resolucion-resina/` | Entrega final del Taller de Prototipos: prototipo de mediana resolución sensorial en resina con lapislázuli (9 diapositivas) |
 
 ## Estructura
