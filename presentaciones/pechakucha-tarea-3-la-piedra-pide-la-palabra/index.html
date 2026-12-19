@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La piedra pide la palabra · PechaKucha Tarea 3</title>
+<meta name="claude:search" content="Presentación PechaKucha de 20 láminas con avance automático de 20 segundos sobre el remanente de lapislázuli y su contribución transescalar. Ilustraciones de cuaderno en crema, azul ultramar y naranjo, esquemas propios, fotos del piloto en resina y una cartografía con zoom. Incluye notas de orador con qué señalar y qué decir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1C2644;--cream:#F0ECE3;--ink:#1A2030;--mute:#5A6270;--gold:#C8A870;--lapis:#2E4FB8;--orange:#E8821E;--line:#CAC4B4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--navy);overflow:hidden;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--cream)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;overflow:hidden;background:var(--cream)}
+.slide.on{opacity:1;visibility:visible}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 20s linear}
+.slide.on .bg{transform:scale(1)}
+.txt{position:absolute;left:72px;top:64px;max-width:640px;opacity:0;transform:translateY(18px);transition:all .7s .25s ease}
+.slide.on .txt{opacity:1;transform:none}
+.k{font:500 15px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:84px;line-height:1}
+h2{font-size:46px;line-height:1.1}
+h1 em,h2 em{font-style:italic;color:var(--lapis);font-weight:600}
+.txt p{font-size:23px;line-height:1.45;margin:18px 0 0;color:#2a3040}
+.card{background:rgba(240,236,227,.9);padding:30px 34px;border-left:3px solid var(--gold)}
+.tag{position:absolute;right:28px;bottom:22px;font:500 12px/1 "IBM Plex Mono",monospace;color:var(--mute);background:rgba(240,236,227,.85);padding:6px 9px}
+.note{position:absolute;left:72px;bottom:60px;max-width:560px;font:italic 400 24px/1.35 "Source Serif 4",serif;color:var(--ink);background:#F7E3C6;padding:18px 24px;border-left:4px solid var(--orange);opacity:0;transition:opacity .7s 1.2s}
+.slide.on .note{opacity:1}
+.dark{background:var(--navy)}
+.dark h2{color:#E2DCD0}.dark .k{color:#8A96A8}
+.two{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:240px 72px 96px}
+.two img{width:100%;height:100%;object-fit:cover;border:1px solid var(--line)}
+.fig{position:relative}.fig .tag{right:8px;bottom:8px}
+svg{width:100%;height:100%;overflow:visible}
+svg text{font-family:"DM Sans",sans-serif;fill:var(--ink)}
+svg .m{font-family:"IBM Plex Mono",monospace;font-size:15px;fill:var(--mute)}
+.draw path,.draw line,.draw ellipse{stroke-dasharray:1400;stroke-dashoffset:1400}
+.slide.on .draw path,.slide.on .draw line,.slide.on .draw ellipse{animation:d 1.6s .5s ease forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+.dash path.dd{stroke-dasharray:14 10;stroke-dashoffset:0;animation:none!important}
+.pop{opacity:0}.slide.on .pop{animation:p .5s ease forwards}
+@keyframes p{to{opacity:1}}
+#map{position:absolute;left:0;right:0;top:170px;bottom:0;overflow:hidden;cursor:grab;background:#fff;touch-action:none}
+#map img{position:absolute;left:0;top:0;width:1600px;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+.zb{position:absolute;right:24px;top:100px;display:flex;gap:8px;z-index:3}
+button{font:500 15px "DM Sans",sans-serif;background:var(--navy);color:#E2DCD0;border:0;padding:10px 16px;cursor:pointer;min-height:44px;min-width:44px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:var(--gold);width:0;z-index:9}
+#ui{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;z-index:9;align-items:center;flex-wrap:wrap}
+#ui span{font:500 14px "IBM Plex Mono",monospace;color:#E2DCD0;background:rgba(28,38,68,.85);padding:13px 12px}
+#notes{position:fixed;right:16px;bottom:16px;width:min(520px,calc(100vw - 32px));max-height:46vh;overflow:auto;background:rgba(28,38,68,.96);color:#E2DCD0;padding:20px 24px;font-size:17px;line-height:1.5;z-index:9;display:none;border-top:3px solid var(--gold)}
+#notes.on{display:block}
+#notes b{color:var(--gold)}
+#notes .who{font:500 13px "IBM Plex Mono",monospace;color:#8A96A8;margin-bottom:8px}
+.n{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.draw path,.draw line,.draw ellipse{stroke-dashoffset:0!important}.pop{opacity:1}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" data-s="F">
+ <img class="bg" src="img/k01-portada.jpg" alt="Mano que sostiene un trozo de lapislázuli">
+ <div class="txt" style="max-width:470px"><div class="k">Tarea 3 · Contribución transescalar</div><h1>La piedra pide<br><em>la palabra</em></h1>
+ <p style="font-size:20px">Fernanda Cabezas y Valeska López<br>Magíster en Ciencias del Diseño, UAI<br>19 de diciembre de 2026</p></div>
+ <div class="note">¿Quién puede intervenir mientras todavía es posible elegir otro destino para el material?</div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> la mano y la piedra; al final, la pregunta en naranja.<br><b>Decir:</b> Alguien sostiene una piedra azul. Mientras puede mirarla y girarla, parece fácil decidir qué le gusta. Cuando le piden marcar el primer corte, la misma piedra pesa distinto. De eso trata esta presentación: quién puede intervenir mientras todavía es posible elegir otro destino para el material.</div>
+</section>
+
+<section class="slide" data-s="V">
+ <img class="bg" src="img/k02-dos-origenes.jpg" alt="Anillo con lapislázuli y una sala de espera con celosía">
+ <div class="txt card"><div class="k">De dónde venimos · abril</div><h2>Dos proyectos que <em>no se buscaban</em></h2>
+ <p>Fernanda llegó desde la joya y la escala íntima. Valeska, desde la arquitectura y la experiencia de esperar. Convergimos en una celosía que llevaría luz al interior.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> el anillo a la izquierda; después, la celosía de la sala de espera.<br><b>Decir:</b> En abril veníamos de lugares distintos. Fernanda imaginaba una joya hecha con los fragmentos y el polvo que deja la talla. Yo pensaba en las salas de espera del Registro Civil. Nos encontramos en una celosía que llevaría algo de la luz del atardecer al interior.</div>
+</section>
+
+<section class="slide" data-s="F">
+ <img class="bg" src="img/k03-muro-balanza.jpg" alt="Balanza con polvo azul frente a una piedra y un muro que crece">
+ <div class="txt card"><div class="k">El límite de la escala</div><h2>¿Cuántas piedras para <em>un muro</em>?</h2>
+ <p>Al crecer el objeto apareció el límite físico. Lo que llamábamos sobrante corría el riesgo de convertirse en material producido por encargo.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> la balanza (poco polvo frente a mucha piedra) y el muro que crece hacia la derecha.<br><b>Decir:</b> Cuando la joya creció hasta ocupar un muro, apareció una pregunta incómoda: ¿cuántas piedras habría que cortar para abastecerlo? Si el remanente no alcanza, el proyecto empieza a pedir piedra nueva. Ahí el sobrante deja de ser sobrante y se convierte en un encargo.</div>
+</section>
+
+<section class="slide" data-s="V">
+ <img class="bg" src="img/k04-stengers.jpg" alt="Manos de artesano con una bifurcación hacia un anillo y un poliedro">
+ <div class="txt card"><div class="k">Stengers · desacelerar</div><h2>Antes de intervenir, <em>escuchar</em></h2>
+ <p>Antes de una nueva aplicación hace falta conocer el destino actual del lote y escuchar a quien sabe seleccionarlo.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> las manos del taller; luego, las dos flechas.<br><b>Decir:</b> Stengers nos pidió desacelerar. Antes de inventarle un uso al polvo, preguntar qué se hace hoy con ese lote y quién sabe seleccionarlo. La bifurcación no es entre algo bueno y algo malo: es entre una práctica que ya existe y una intervención que podría desplazarla sin querer.</div>
+</section>
+
+<section class="slide" data-s="F">
+ <div class="txt" style="top:36px;max-width:1100px"><div class="k">Yaneva · cartografía de la contribución</div><h2>¿Quién es afectado y <em>quién queda fuera</em>?</h2></div>
+ <div class="zb"><button data-z="1.4" aria-label="Acercar">+</button><button data-z="0.7" aria-label="Alejar">−</button><button data-z="0">Completa</button></div>
+ <div id="map"><img src="img/cartografia.jpg" alt="Cartografía en anillos: entorno, maquinaria y escenografía alrededor de la preocupación central" draggable="false"></div>
+ <div class="n"><b>Señalar:</b> el círculo rojo del centro; luego, los tres anillos de adentro hacia afuera; al final, una rama roja y una verde.<br><b>Decir:</b> Con Yaneva armamos esta cartografía. En el centro no está la piedra, sino la pregunta: ¿quién decide su destino? Alrededor, la escenografía donde se encuentran los actores, la maquinaria de material y acuerdos, y el entorno de oficio y mercado. En rojo, lo no deseable; en verde, lo condicional.</div>
+</section>
+
+<section class="slide" data-s="V">
+ <div class="txt" style="max-width:1300px"><div class="k">Registro de laboratorio · piloto MSLA, 3 de octubre</div><h2>Quince piezas: <em>un control</em> y catorce con polvo</h2></div>
+ <div class="two"><div class="fig"><img src="img/foto-xp2.jpg" alt="Pieza de validación XP2 en resina"><span class="tag">Foto propia · pieza XP2</span></div>
+ <svg viewBox="0 0 700 520" aria-label="Esquema: 1 control más 14 piezas con cargas nominales 7, 15 y 25 %">
+  <rect class="pop" x="20" y="170" width="110" height="110" rx="6" fill="#fff" stroke="#1A2030" stroke-width="2"/>
+  <text x="75" y="315" text-anchor="middle" font-size="20" font-weight="700">1 control</text><text x="75" y="340" text-anchor="middle" class="m">resina sin polvo</text>
+  <text x="168" y="245" font-size="56" font-family="Source Serif 4">+</text>
+  <g id="g14"></g>
+  <text x="460" y="440" text-anchor="middle" font-size="20" font-weight="700">14 piezas con polvo</text>
+  <text x="460" y="468" text-anchor="middle" class="m">cargas nominales 7, 15 y 25 %</text>
+  <text x="460" y="496" text-anchor="middle" font-size="17" style="fill:#E8821E">la carga efectiva no está medida</text>
+ </svg></div>
+ <div class="n"><b>Señalar:</b> la foto de la pieza XP2; después, el cuadro blanco del control y la grilla azul.<br><b>Decir:</b> El 3 de octubre probamos imprimir en resina con polvo de lapislázuli. Fueron quince piezas: un control sin polvo y catorce con cargas de 7, 15 y 25 %. Pero esas cargas son nominales: es lo que pusimos en la receta, no lo que quedó en la pieza.</div>
+</section>
+
+<section class="slide" data-s="F">
+ <div class="txt" style="max-width:1300px"><div class="k">Fricción · el defecto no era del polvo</div><h2>Los orificios se cerraron <em>también en el control</em></h2></div>
+ <div class="two"><div class="fig"><img src="img/foto-control.jpg" alt="Pieza control en resina pura sostenida con pinzas"><span class="tag">Foto propia · pieza control</span></div>
+ <svg viewBox="0 0 700 520" class="draw" aria-label="Árbol de decisión: defecto del mineral descartado, defecto de laminado, recalibrar la máquina">
+  <rect x="10" y="200" width="200" height="90" fill="#fff" stroke="#1A2030" stroke-width="2"/><text x="110" y="240" text-anchor="middle" font-size="19" font-weight="700">Orificios cerrados</text><text x="110" y="266" text-anchor="middle" class="m">control incluido</text>
+  <path d="M210 245 H260 V110 H300 M260 245 V380 H300" fill="none" stroke="#5A6270" stroke-width="2"/>
+  <rect x="300" y="65" width="190" height="90" fill="#fff" stroke="#9AA0A8" stroke-width="2"/><text x="395" y="105" text-anchor="middle" font-size="19">¿Defecto del mineral?</text><text x="395" y="132" text-anchor="middle" class="m">falso positivo</text>
+  <line x1="315" y1="75" x2="475" y2="145" stroke="#C9695F" stroke-width="3"/>
+  <text x="395" y="190" text-anchor="middle" class="m">pedir molienda más fina: trabajo inútil</text>
+  <rect x="300" y="335" width="190" height="90" fill="#fff" stroke="#1A2030" stroke-width="2"/><text x="395" y="375" text-anchor="middle" font-size="19">¿Defecto de laminado?</text><text x="395" y="402" text-anchor="middle" class="m">sí, en ambas</text>
+  <path d="M490 380 H530" stroke="#E8821E" stroke-width="3" fill="none"/>
+  <rect x="530" y="335" width="160" height="90" fill="#F7E3C6" stroke="#E8821E" stroke-width="2"/><text x="610" y="375" text-anchor="middle" font-size="19" font-weight="700">Recalibrar</text><text x="610" y="400" text-anchor="middle" font-size="19" font-weight="700">la máquina</text>
+ </svg></div>
+ <div class="n"><b>Señalar:</b> los orificios en la foto; luego, la rama tachada en rojo y la caja naranja.<br><b>Decir:</b> Y aquí apareció la fricción. Algunos orificios se cerraron también en el control, que no tenía piedra. Si hubiéramos culpado al lapislázuli, le habríamos pedido al taller una molienda más fina: trabajo inútil. El control nos obligó a recalibrar la máquina antes de culpar al mineral.</div>
+</section>
+
+<section class="slide" data-s="V">
+ <img class="bg" src="img/k08-filtro-bucle.jpg" alt="Vaso, filtro cónico y bucle de retorno">
+ <div class="txt card"><div class="k">Bucle de retorno · filtro de 190 µm</div><h2>La receta <em>no es</em> la pieza</h2>
+ <p>El filtro retuvo una fracción húmeda que quedó sin cuantificar. No sabemos cuánto mineral entró realmente a la máquina.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> el filtro; luego, la flecha naranja que vuelve al vaso.<br><b>Decir:</b> Hubo otro hallazgo: el filtro de 190 micrones retuvo una fracción húmeda que no pesamos. Entonces no sabemos cuánto mineral entró realmente a la máquina. Desjardins y Key lo llaman bucle: el resultado nos devuelve al proceso y nos obliga a recalcular la receta.</div>
+</section>
+
+<section class="slide" data-s="F">
+ <div class="txt" style="max-width:1300px"><div class="k">Primera decisión · balance de masa</div><h2>Pesar en seco, <em>antes</em> de formular</h2></div>
+ <div class="two" style="grid-template-columns:.7fr 1.3fr"><div class="fig"><img src="img/foto-molino2.jpg" alt="Bolsa de polvo rotulada molino 2"><span class="tag">Foto propia · molino 2</span></div>
+ <svg viewBox="0 0 820 520" class="draw" aria-label="Balance de masa: entrada, retenido, pasante e incertidumbre">
+  <rect x="10" y="200" width="170" height="100" fill="#fff" stroke="#1A2030" stroke-width="2"/><text x="95" y="245" text-anchor="middle" font-size="22" font-weight="700">Entrada</text><text x="95" y="272" text-anchor="middle" class="m">bolsa completa</text>
+  <path d="M180 250 C300 250 300 90 420 90" fill="none" stroke="#9AA0A8" stroke-width="10"/>
+  <path d="M180 250 H420" fill="none" stroke="#C9695F" stroke-width="6"/>
+  <path d="M180 250 C300 250 300 410 420 410" fill="none" stroke="#2E4FB8" stroke-width="16"/>
+  <rect x="420" y="45" width="380" height="90" fill="#fff" stroke="#9AA0A8" stroke-width="2"/><text x="440" y="85" font-size="21" font-weight="700">Retenido</text><text x="440" y="112" class="m">no pasa la malla: pesar y devolver</text>
+  <rect x="420" y="205" width="380" height="90" fill="#FBEDEB" stroke="#C9695F" stroke-width="2"/><text x="440" y="245" font-size="21" font-weight="700">Incertidumbre</text><text x="440" y="272" class="m">pérdidas aún no cuantificadas</text>
+  <rect x="420" y="365" width="380" height="90" fill="#EEF1FF" stroke="#2E4FB8" stroke-width="2"/><text x="440" y="405" font-size="21" font-weight="700">Pasante</text><text x="440" y="432" class="m">la carga efectiva de mineral</text>
+ </svg></div>
+ <div class="n"><b>Señalar:</b> la bolsa del molino 2; luego, las tres salidas, deteniéndose en la roja.<br><b>Decir:</b> Por eso, la primera decisión es pesar en seco antes de formular. Cada lote se pesa antes y después del tamiz: lo retenido, lo que pasa y lo que se pierde en el camino. Esa franja roja es lo que todavía no sabemos medir, y preferimos dejarla visible.</div>
+</section>
+
+<section class="slide" data-s="V">
+ <img class="bg" src="img/k10-msla-fdm.jpg" alt="Impresora de resina y de filamento en un cuaderno abierto">
+ <div class="txt card" style="max-width:560px;top:auto;bottom:56px"><div class="k">Segunda decisión · dos rutas</div><h2>Calibrar <em>antes</em> de comparar</h2>
+ <p>MSLA (líquido): piloto ejecutado. FDM (sólido): prueba propuesta, pendiente. Cada ruta necesita su propio perfil de control.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> la impresora de resina a la izquierda; después, la de filamento.<br><b>Decir:</b> Segunda decisión: calibrar antes de comparar. El mismo polvo tiene dos rutas. En resina, el riesgo es que sedimente; en filamento, que tape la boquilla. La resina ya tiene piloto; el filamento sigue pendiente. Cada máquina necesita primero su propio control sin polvo.</div>
+</section>
+
+<section class="slide" data-s="F">
+ <img class="bg" src="img/k11-banco-optico.jpg" alt="Banco óptico con tres placas frente a una fuente de luz">
+ <div class="txt card"><div class="k">Tercera decisión · medir la luz</div><h2>No basta con mirar <em>a contraluz</em></h2>
+ <p>Si el uso es un objeto de luz, las placas de igual espesor se comparan con su control, con luz relativa y azul evaluado a ciegas.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> la fuente de luz; luego, las tres placas en el riel.<br><b>Decir:</b> Tercera decisión: medir la luz. Si el material va a una lámpara o a una celosía, mirarlo a contraluz no basta. Hay que comparar placas del mismo espesor con su control y pedir a otras personas que evalúen el azul sin saber qué placa están mirando.</div>
+</section>
+
+<section class="slide" data-s="V">
+ <img class="bg" src="img/k12-grano.jpg" alt="Placa iluminada con un grano oscuro ampliado y un anillo">
+ <div class="txt card"><div class="k">La identidad del grano</div><h2>El uso define <em>la cualidad</em></h2>
+ <p>Reducir la piedra al color azul oculta su origen y sus inclusiones.</p></div>
+ <div class="note">Un mismo grano arruina la luz de una lámpara, pero hace valiosa una incrustación. ¿Qué uso elegiremos?</div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> el grano oscuro ampliado; luego, el anillo a la derecha.<br><b>Decir:</b> Aquí el grano nos complica. Ese punto oscuro es una falla si buscamos una luz pareja. En una incrustación, el mismo grano cuenta de dónde viene la piedra y la hace única. No podemos definir la calidad sin definir antes el uso, y esa decisión es del taller.</div>
+</section>
+
+<section class="slide" data-s="F">
+ <div class="txt" style="max-width:1300px"><div class="k">Cuarta decisión · resistencia</div><h2>Se ensaya lo que <em>el uso exige</em></h2></div>
+ <svg viewBox="0 0 1600 640" style="position:absolute;left:0;top:240px;width:100%;height:640px" class="draw" aria-label="Matriz: el uso propuesto lleva a tracción D638, flexión D790, compresión D695 o impacto D256">
+  <rect x="100" y="230" width="270" height="110" fill="#1C2644"/><text x="235" y="280" text-anchor="middle" font-size="26" font-weight="700" style="fill:#E2DCD0">Uso propuesto</text><text x="235" y="312" text-anchor="middle" class="m" style="fill:#C8A870">acordado con el taller</text>
+  <path d="M370 285 H460 V80 H550 M460 285 V215 H550 M460 285 V355 H550 M460 285 V490 H550" fill="none" stroke="#5A6270" stroke-width="2"/>
+  <g font-size="22">
+  <rect x="550" y="40" width="260" height="80" fill="#fff" stroke="#9AA0A8"/><text x="575" y="88">¿Sufre tracción?</text>
+  <rect x="550" y="175" width="260" height="80" fill="#fff" stroke="#9AA0A8"/><text x="575" y="223">¿Sufre flexión?</text>
+  <rect x="550" y="315" width="260" height="80" fill="#fff" stroke="#9AA0A8"/><text x="575" y="363">¿Sufre compresión?</text>
+  <rect x="550" y="450" width="260" height="80" fill="#fff" stroke="#9AA0A8"/><text x="575" y="498">¿Recibe impactos?</text>
+  </g>
+  <path d="M810 80 H890 M810 215 H890 M810 355 H890 M810 490 H890" stroke="#2E4FB8" stroke-width="3"/>
+  <g font-size="22" font-weight="700">
+  <rect x="890" y="40" width="320" height="80" fill="#EEF1FF" stroke="#2E4FB8"/><text x="915" y="88">ASTM D638 · tracción</text>
+  <rect x="890" y="175" width="320" height="80" fill="#EEF1FF" stroke="#2E4FB8"/><text x="915" y="223">ASTM D790 · flexión</text>
+  <rect x="890" y="315" width="320" height="80" fill="#EEF1FF" stroke="#2E4FB8"/><text x="915" y="363">ASTM D695 · compresión</text>
+  <rect x="890" y="450" width="320" height="80" fill="#EEF1FF" stroke="#2E4FB8"/><text x="915" y="498">ASTM D256 · impacto</text>
+  </g>
+  <rect x="1255" y="200" width="290" height="170" fill="#F7E3C6" stroke="#E8821E" stroke-width="2"/>
+  <text x="1275" y="245" font-size="21" font-weight="700">Regla</text><text x="1275" y="282" font-size="19">Si el diseño no sufrirá</text><text x="1275" y="310" font-size="19">flexión, no ensayamos</text><text x="1275" y="338" font-size="19">flexión.</text>
+ </svg>
+ <div class="n"><b>Señalar:</b> el bloque azul oscuro del uso; luego, la caja naranja de la regla.<br><b>Decir:</b> Cuarta decisión: ensayar solo lo que el uso exige. Primero acordamos con el taller y con quien usará el objeto qué esfuerzo real va a soportar; recién ahí elegimos la norma: tracción, flexión, compresión o impacto. Si el diseño no se va a doblar, no ensayamos flexión.</div>
+</section>
+
+<section class="slide" data-s="V">
+ <img class="bg" src="img/k14-escenografia.jpg" alt="Ficha plegada en blanco junto a una muestra azul">
+ <div class="txt card"><div class="k">Módulo 2 · escenografía</div><h2>La muestra que <em>invita a conversar</em></h2>
+ <p>En la cara visible, la muestra y el lugar de donde proviene. Un bloque de resina se vuelve un asunto de interés.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> la ficha plegada y la muestra a su lado.<br><b>Decir:</b> Pasamos al segundo módulo. Nuestra contribución es un muestrario con una ficha plegada. Lo primero que se ve es la escenografía: la muestra que se toca y el lugar de donde viene. No es un catálogo de venta, sino una invitación a conversar sobre el destino del material.</div>
+</section>
+
+<section class="slide" data-s="F">
+ <img class="bg" src="img/k15-maquinaria.jpg" alt="Ficha desplegada con pictogramas de molino, tamiz, pulmones y enchufe">
+ <div class="txt card" style="max-width:520px;left:auto;right:72px"><div class="k">Módulo 2 · maquinaria</div><h2>Al desplegar la ficha, <em>lo oculto</em></h2>
+ <p>Molienda, tamiz, polvo respirable, energía: todo lo que sostiene la muestra y el trabajo que la hace posible.</p></div>
+ <span class="tag" style="right:auto;left:28px">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> cada pictograma en orden: molino, tamiz, pulmones, enchufe.<br><b>Decir:</b> Al desplegar la ficha aparece la maquinaria: lo que costó llegar a esa muestra. La molienda, el tamiz, el polvo que se respira, la energía. Un tamiz más fino mejora el acabado, pero baja el ingreso por hora de quien muele. Eso también tiene que estar sobre la mesa.</div>
+</section>
+
+<section class="slide" data-s="V">
+ <img class="bg" src="img/k16-etiquetas.jpg" alt="Dos etiquetas de papel en blanco con flechas hacia dos cajas">
+ <div class="txt card"><div class="k">El lenguaje económico</div><h2>«Polvo donado» o <em>«material seleccionado»</em></h2>
+ <p>Una corrección idiomática redirige flujos de capital, autoría y reconocimiento del oficio. Conservaríamos las dos versiones de la ficha.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> las dos etiquetas; luego, las dos cajas vacías a la derecha.<br><b>Decir:</b> Imaginemos que escribimos «polvo donado» y quien lo entregó nos pide cambiarlo por «material seleccionado». No es un detalle: una donación se agradece, una selección se paga por tiempo y criterio. Guardaríamos las dos versiones de la ficha, para que se vea cómo cambió el acuerdo.</div>
+</section>
+
+<section class="slide" data-s="V">
+ <img class="bg" src="img/k17-cajon-bip.jpg" alt="Cajón abierto con una tarjeta azul en un compartimento y llaves en otro">
+ <div class="txt card"><div class="k">Cambio de escala · escena especulativa</div><h2>Una tarjeta bip! <em>con este azul</em></h2>
+ <p>¿Qué ocurre si quien la usa la cuida tanto que deja de usarla cada día? El cuidado del objeto interrumpe la circulación masiva.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling) · propuesta de Valeska López</span>
+ <div class="n"><b>Señalar:</b> la tarjeta guardada aparte, lejos de las llaves.<br><b>Decir:</b> Ahora cambiemos de escala. Imaginé una tarjeta bip! con este azul. La escena posible es que quien la recibe la guarda en un cajón para que no se raye. El cuidado detiene la circulación masiva. Es una especulación, no una propuesta de producción.</div>
+</section>
+
+<section class="slide dark" data-s="F">
+ <div class="txt" style="max-width:1300px"><div class="k">Economía circular</div><h2>Una falsa promesa si <em>solo se recupera la materia</em></h2></div>
+ <svg viewBox="0 0 1600 620" style="position:absolute;left:0;top:250px;width:100%;height:620px" class="draw" aria-label="Dos ciclos: el de la materia cerrado y el económico abierto">
+  <circle cx="470" cy="300" r="190" fill="none" stroke="#6478c2" stroke-width="6"/>
+  <path d="M1290 300 A190 190 0 1 0 1215 451" fill="none" stroke="#E8821E" stroke-width="6"/>
+  <g font-size="22" text-anchor="middle">
+  <text x="470" y="92" style="fill:#E2DCD0">Polvo remanente</text><text x="470" y="292" style="fill:#8fa3e8;font-weight:700">Ciclo de la materia</text><text x="470" y="322" style="fill:#8A96A8">cerrado</text>
+  <text x="470" y="522" style="fill:#E2DCD0">Desgaste</text>
+  <text x="200" y="306" style="fill:#E2DCD0">Objeto</text><text x="640" y="350" style="fill:#E2DCD0">Próximo destino</text>
+  <text x="1100" y="92" style="fill:#E2DCD0">Precio de venta</text><text x="1100" y="292" style="fill:#E8821E;font-weight:700">Ciclo económico</text><text x="1100" y="322" style="fill:#8A96A8">abierto</text>
+  <text x="930" y="270" style="fill:#E2DCD0">Distribuidor</text><text x="1390" y="500" style="fill:#E8821E;font-weight:700">¿Retorno al taller?</text>
+  </g>
+  <g fill="#E2DCD0"><circle cx="470" cy="110" r="7"/><circle cx="280" cy="300" r="7"/><circle cx="470" cy="490" r="7"/><circle cx="660" cy="300" r="7"/><circle cx="1100" cy="110" r="7"/><circle cx="910" cy="300" r="7"/></g>
+  <circle cx="1270" cy="420" r="10" fill="none" stroke="#E8821E" stroke-width="3" stroke-dasharray="4 4"/>
+ </svg>
+ <div class="n"><b>Señalar:</b> el círculo azul, que se cierra; luego, el corte del círculo naranja.<br><b>Decir:</b> Por eso desconfiamos de una economía circular que solo recupera materia. El ciclo del material puede cerrarse, pero si la resina impide recuperar el mineral, o si el pago nunca vuelve al taller de origen, el ciclo económico queda abierto. Ese retorno también es diseño.</div>
+</section>
+
+<section class="slide" data-s="F">
+ <img class="bg" src="img/k19-muestrario.jpg" alt="Mano que dibuja sobre un cuaderno con muestras azules">
+ <div class="txt card" style="max-width:560px;left:auto;right:72px"><div class="k">El muestrario</div><h2>No impone un uso: <em>convoca un acuerdo</em></h2>
+ <p>Un espacio de la ficha permite que quien la recibe cambie la pregunta. «Mejor conservar esta veta para incrustar.»</p></div>
+ <span class="tag" style="right:auto;left:28px">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> la mano que corrige sobre el cuaderno.<br><b>Decir:</b> El muestrario no impone un uso: convoca un acuerdo. La ficha deja un espacio para que quien la recibe cambie la pregunta. Si alguien del taller escribe «mejor conservar esta veta para incrustar», la ficha funcionó, aunque contradiga nuestra hipótesis. Esa corrección es parte del resultado.</div>
+</section>
+
+<section class="slide" data-s="F + V">
+ <img class="bg" src="img/k20-manos-lapiz.jpg" alt="Una mano entrega un lápiz a otra que sostiene la piedra">
+ <div class="txt card"><div class="k">Retorno al taller</div><h2>El primer trazo vuelve a <em>la mano que conoce el oficio</em></h2>
+ <p>Llevaremos a la mesa del taller lo que aprendimos en el laboratorio y en la pantalla.</p></div>
+ <span class="tag">Ilustración generada con IA (Kling)</span>
+ <div class="n"><b>Señalar:</b> el lápiz que pasa de una mano a otra.<br><b>Decir:</b> <b>F:</b> Llevaremos a la mesa del taller lo que aprendimos en el laboratorio y en la pantalla.<br><b>V:</b> Pero la validación y el derecho a hacer el primer trazo deben volver a la mano que conoce el oficio.<br><b>Ambas:</b> Si volvemos a poner en circulación la pregunta por esta piedra, nos damos por satisfechas.</div>
+</section>
+
+</div>
+
+<div id="bar"></div>
+<div id="ui">
+ <button id="prev" aria-label="Anterior">‹</button>
+ <button id="play">▶ PechaKucha 20 × 20 s</button>
+ <button id="next" aria-label="Siguiente">›</button>
+ <button id="nt">Notas (N)</button>
+ <span id="pos">1 / 20</span>
+</div>
+<aside id="notes" aria-live="polite"></aside>
+
+<script>
+{
+const S=[...document.querySelectorAll('.slide')],st=document.getElementById('stage'),bar=document.getElementById('bar'),pos=document.getElementById('pos'),notes=document.getElementById('notes'),play=document.getElementById('play');
+const DUR=20000;let i=0,t0=0,run=false,raf=0;
+// 14 piezas sin repartir por carga: ese reparto no está registrado
+document.getElementById('g14').innerHTML=Array.from({length:14},(_,k)=>{const c=k%5,r=Math.floor(k/5);return `<rect class="pop" style="animation-delay:${.6+k*.06}s" x="${255+c*82}" y="${110+r*90}" width="66" height="66" rx="5" fill="rgba(46,79,184,${[.35,.55,.75][r]})" stroke="#2E4FB8" stroke-width="2"/>`}).join('');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));pos.textContent=`${i+1} / ${S.length}`;
+ const nn=S[i].querySelector('.n');notes.innerHTML=`<div class="who">Lámina ${i+1} · habla ${S[i].dataset.s} · 20 s</div>`+(nn?nn.innerHTML:'');
+ t0=performance.now();if(!run)bar.style.width=((i+1)/S.length*100)+'%';
+ try{history.replaceState(null,'','#l'+(i+1))}catch(e){}}
+function tick(now){if(!run)return;const p=(now-t0)/DUR;bar.style.width=((i+Math.min(p,1))/S.length*100)+'%';
+ if(p>=1){if(i<S.length-1)show(i+1);else{stop();return}}raf=requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';t0=performance.now();raf=requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ PechaKucha 20 × 20 s';cancelAnimationFrame(raf)}
+play.onclick=()=>{if(run)stop();else{if(i===S.length-1)show(0);start()}};
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('nt').onclick=()=>notes.classList.toggle('on');
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='PageDown')show(i+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);
+ else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();play.click()}
+ else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1)});
+// cartografía: arrastrar y acercar (coordenadas en px del escenario de 1600)
+const map=document.getElementById('map'),mi=map.querySelector('img');let z=1,x=0,y=0,drag=null;
+const sc=()=>1600/map.getBoundingClientRect().width;
+function apply(){mi.style.transform=`translate(${x}px,${y}px) scale(${z})`}
+function reset(){z=1;x=0;y=Math.max(0,(730-1600*mi.naturalHeight/(mi.naturalWidth||1))/2);apply()}
+mi.complete?reset():mi.onload=reset;
+function zoom(f,cx,cy){const nz=Math.min(6,Math.max(1,z*f));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;if(z===1)reset();else apply()}
+map.addEventListener('wheel',e=>{e.preventDefault();const r=map.getBoundingClientRect(),k=sc();zoom(e.deltaY<0?1.15:.87,(e.clientX-r.left)*k,(e.clientY-r.top)*k)},{passive:false});
+map.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,x,y];map.setPointerCapture(e.pointerId);map.style.cursor='grabbing'});
+map.addEventListener('pointermove',e=>{if(!drag)return;const k=sc();x=drag[2]+(e.clientX-drag[0])*k;y=drag[3]+(e.clientY-drag[1])*k;apply()});
+map.addEventListener('pointerup',()=>{drag=null;map.style.cursor='grab'});
+map.addEventListener('dblclick',reset);
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const f=+b.dataset.z;f?zoom(f,800,365):reset()});
+const h=+((location.hash.match(/^#l(\d+)$/)||[])[1]);show(h?h-1:0);
+}
+</script>
+</body>
+</html>
