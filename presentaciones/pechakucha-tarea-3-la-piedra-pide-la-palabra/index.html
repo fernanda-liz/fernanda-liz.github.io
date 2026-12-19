@@ -98,8 +98,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <section class="slide" data-s="F">
  <div class="txt" style="top:36px;max-width:1100px"><div class="k">Yaneva · cartografía de la contribución</div><h2>¿Quién es afectado y <em>quién queda fuera</em>?</h2></div>
  <div class="zb"><button data-z="1.4" aria-label="Acercar">+</button><button data-z="0.7" aria-label="Alejar">−</button><button data-z="0">Completa</button></div>
- <div id="map"><img src="img/cartografia.jpg" alt="Cartografía en anillos: entorno, maquinaria y escenografía alrededor de la preocupación central" draggable="false"></div>
- <div class="n"><b>Señalar:</b> el círculo rojo del centro; luego, los tres anillos de adentro hacia afuera; al final, una rama roja y una verde.<br><b>Decir:</b> Con Yaneva armamos esta cartografía. En el centro no está la piedra, sino la pregunta: ¿quién decide su destino? Alrededor, la escenografía donde se encuentran los actores, la maquinaria de material y acuerdos, y el entorno de oficio y mercado. En rojo, lo no deseable; en verde, lo condicional.</div>
+ <div id="map"><img src="img/cartografia.jpg" alt="Cartografía de actores en anillos alrededor del prototipo" draggable="false"></div>
+ <div class="n"><b>Señalar:</b> el prototipo en el centro; luego, talleres y artesanos, laboratorio y equipo de tesis; al final, la rama roja «Presión sobre el territorio» y la verde «Acuerdo con el taller».<br><b>Decir:</b> Con Yaneva armamos esta cartografía. En el centro está el prototipo; alrededor, quienes lo hacen posible: talleres y artesanos, laboratorio, familias, escuelas y municipio. En rojo, lo que no queremos provocar, como más presión sobre el territorio. En verde, lo que solo ocurre con un acuerdo con el taller.</div>
 </section>
 
 <section class="slide" data-s="V">
@@ -319,9 +319,9 @@ addEventListener('keydown',e=>{const key=e.key.toLowerCase();
 const map=document.getElementById('map'),mi=map.querySelector('img');let z=1,x=0,y=0,drag=null;
 const sc=()=>1600/map.getBoundingClientRect().width;
 function apply(){mi.style.transform=`translate(${x}px,${y}px) scale(${z})`}
-function reset(){z=1;x=0;y=Math.max(0,(730-1600*mi.naturalHeight/(mi.naturalWidth||1))/2);apply()}
+let fz=1;function reset(){const ih=1600*mi.naturalHeight/(mi.naturalWidth||1);fz=Math.min(1,730/ih);z=fz;x=(1600-1600*z)/2;y=Math.max(0,(730-ih*z)/2);apply()}
 mi.complete?reset():mi.onload=reset;
-function zoom(f,cx,cy){const nz=Math.min(6,Math.max(1,z*f));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;if(z===1)reset();else apply()}
+function zoom(f,cx,cy){const nz=Math.min(6,Math.max(fz,z*f));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;if(z<=fz)reset();else apply()}
 map.addEventListener('wheel',e=>{e.preventDefault();const r=map.getBoundingClientRect(),k=sc();zoom(e.deltaY<0?1.15:.87,(e.clientX-r.left)*k,(e.clientY-r.top)*k)},{passive:false});
 map.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,x,y];map.setPointerCapture(e.pointerId);map.style.cursor='grabbing'});
 map.addEventListener('pointermove',e=>{if(!drag)return;const k=sc();x=drag[2]+(e.clientX-drag[0])*k;y=drag[3]+(e.clientY-drag[1])*k;apply()});
