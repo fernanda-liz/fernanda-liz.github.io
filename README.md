@@ -12,6 +12,8 @@ investigación y materiales de trabajo. Todo abierto y documentado.
 | Ruta | Qué es |
 |---|---|
 | `/` | Portafolio de una página, bilingüe (EN/ES): perfil, experiencia, formación, investigación y trabajo publicado |
+| `/panel/` | Trayectoria en una línea de tiempo y habilidades con su respaldo (español) |
+| `/blog/` | Notas sobre manufactura aditiva y diseño de piezas (español) |
 | `/materiales/` | Índice de todo lo publicado (plantillas y presentaciones) |
 | `/plantillas/presentaciones/` | Plantilla de presentaciones: 33 layouts, exportable a PDF |
 | `/tesis/` | Página de avance de la tesis, con fondo claro: decisiones desde LAZULform, progreso del prototipado, estudios y solicitudes a la profesora guía (actualización 28 oct 2026) |
